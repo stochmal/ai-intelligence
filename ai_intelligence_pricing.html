@@ -241,6 +241,49 @@
   .rank{font-family:var(--mono);font-size:11.5px;color:var(--subtle);text-align:right;width:30px}
   .empty{padding:30px;text-align:center;color:var(--subtle);font-size:14px}
 
+  /* ---------- column tooltips ---------- */
+  /* One real DOM element, reused for every header. It is measurable, so JS can
+     clamp it to the viewport and flip it below the header when there is no room
+     above — things a CSS pseudo-element (content:attr) cannot do. */
+  .col-tip{
+    position:fixed; left:0; top:0;
+    width:max-content; max-width:280px;
+    background:#1c2436; color:#e2e8f0;
+    border:1px solid #334155; border-radius:8px;
+    padding:8px 11px;
+    font-size:12px; font-weight:500; line-height:1.5; text-align:left; white-space:normal;
+    box-shadow:0 10px 28px rgba(0,0,0,.4);
+    pointer-events:none; z-index:60;
+    opacity:0; visibility:hidden; transform:translateY(4px);
+    transition:opacity .12s ease, transform .12s ease, visibility .12s ease;
+  }
+  .col-tip.show{opacity:1; visibility:visible; transform:translateY(0)}
+  .col-tip b{font-weight:700; color:#ffffff}
+  html[data-theme="light"] .col-tip{background:#0f172a; color:#e2e8f0; border-color:#1e293b}
+
+  /* small caret that points at the header */
+  .col-tip::after{
+    content:""; position:absolute; left:var(--caret-x, 20px);
+    width:0; height:0;
+    border-left:6px solid transparent; border-right:6px solid transparent;
+    transform:translateX(-6px);
+  }
+  .col-tip.above::after{top:100%; border-top:6px solid #334155}
+  .col-tip.below::after{bottom:100%; border-bottom:6px solid #334155}
+  html[data-theme="light"] .col-tip.above::after{border-top-color:#1e293b}
+  html[data-theme="light"] .col-tip.below::after{border-bottom-color:#1e293b}
+
+  /* a subtle dotted underline on the label so users can tell it is explorable */
+  thead th[data-tip] > .th-lbl{
+    border-bottom:1px dotted var(--subtle);
+    padding-bottom:1px;
+    cursor:help;
+  }
+  thead th[data-tip]:focus-visible{outline:2px solid var(--accent); outline-offset:-2px}
+  @media(max-width:760px){
+    .col-tip{max-width:220px}
+  }
+
   /* ---------- chart ---------- */
   .chart-card{padding:18px 18px 10px}
   .chart-head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:6px}
@@ -465,7 +508,7 @@
 <section id="table">
   <div class="sec-head">
     <h2><span class="num">01</span>Model comparison</h2>
-    <span class="hint">Click a column header to sort · prices are list rates, before caching</span>
+    <span class="hint">Hover or focus a column header for what it means · click to sort · prices are list rates, before caching</span>
   </div>
 
   <div class="controls">
@@ -499,19 +542,19 @@
     <table id="models-table">
       <thead>
         <tr>
-          <th class="nosort">#</th>
-          <th data-sort="name">Model <span class="arrow">↕</span></th>
-          <th data-sort="provider">Provider <span class="arrow">↕</span></th>
-          <th data-sort="score" class="sorted">Intelligence <span class="arrow">↓</span></th>
-          <th data-sort="active">Parameters <span class="arrow">↕</span></th>
-          <th data-sort="input">Input $/1M <span class="arrow">↕</span></th>
-          <th data-sort="output">Output $/1M <span class="arrow">↕</span></th>
-          <th data-sort="cache">Cached in <span class="arrow">↕</span></th>
-          <th data-sort="blend">Blended* <span class="arrow">↕</span></th>
-          <th data-sort="value">Score / $ <span class="arrow">↕</span></th>
-          <th data-sort="ctx">Context <span class="arrow">↕</span></th>
-          <th class="nosort">Open</th>
-          <th class="nosort">Best for</th>
+          <th class="nosort" data-tip="Row number in the current sort order. Re-sorts instantly when you change the sort or filter.">#</th>
+          <th data-sort="name" data-tip="Model name as sold over the API. Tags: <b>open</b> = weights are publicly downloadable; <b>dep.</b> = deprecated, requests are auto-routed elsewhere. The grey line underneath is the variant or thinking level the price applies to.">Model <span class="arrow">↕</span></th>
+          <th data-sort="provider" data-tip="Company that hosts and bills for the model. Open-weight models are priced at the reference host listed here; other providers and self-hosting will differ.">Provider <span class="arrow">↕</span></th>
+          <th data-sort="score" class="sorted" data-tip="Artificial Analysis Intelligence Index v5.0.2 at the model's top reasoning effort — nine held-out evaluations averaged across knowledge work, coding, science and general reasoning. Higher is better. <b>est.</b> marks a score mapped onto v5.0.2 from the newer v5.1 index rather than measured on it directly.">Intelligence <span class="arrow">↓</span></th>
+          <th data-sort="active" data-tip="Mixture-of-experts models activate only a fraction of their weights per token. Shows active per token over total parameters. <b>not published</b> means the lab discloses no figure; <b>est.</b> means it is reported rather than lab-confirmed.">Parameters <span class="arrow">↕</span></th>
+          <th data-sort="input" data-tip="Standard-tier list price for 1M input tokens (prompts, documents, retrieved context), in USD. Excludes batch discounts, long-context surcharges and priority multipliers.">Input $/1M <span class="arrow">↕</span></th>
+          <th data-sort="output" data-tip="Standard-tier list price for 1M output tokens, including reasoning or thinking tokens. Usually the bigger cost driver on reasoning models — often 3–10× the input rate.">Output $/1M <span class="arrow">↕</span></th>
+          <th data-sort="cache" data-tip="Price per 1M input tokens that hit the provider's prompt cache — often 90–95% below the standard input rate. <b>—</b> = no cache price is published. A high cache hit rate is the single easiest way to cut a bill.">Cached in <span class="arrow">↕</span></th>
+          <th data-sort="blend" data-tip="A single price that blends input and output for rough comparison: (3 × input + output) ÷ 4, i.e. a typical 3:1 input-to-output ratio. If your workload is output-heavy your effective rate will be higher than this.">Blended* <span class="arrow">↕</span></th>
+          <th data-sort="value" data-tip="Intelligence points per dollar of blended cost: score ÷ blended price. Higher = more intelligence per dollar. Good for high-volume routing; less meaningful for tasks where only the smartest model will do.">Score / $ <span class="arrow">↕</span></th>
+          <th data-sort="ctx" data-tip="Maximum tokens a single request may contain (input + output). Many providers surcharge above ~200K input tokens, and effective quality can degrade well before the stated maximum.">Context <span class="arrow">↕</span></th>
+          <th class="nosort" data-tip="✓ = open weights — you can download, fine-tune and self-host the model. — = closed, API-only.">Open</th>
+          <th class="nosort" data-tip="The workload this model is a sensible default for, given its score, price and latency. A routing hint, not a benchmark.">Best for</th>
         </tr>
       </thead>
       <tbody id="tbody"></tbody>
@@ -1353,6 +1396,123 @@ function renderApi(){
 /* ============================================================
    WIRING
    ============================================================ */
+/* ---------- column header tooltips ---------- */
+/* A single shared tooltip element. Positioned at show-time (so it is never stale
+   after scroll/resize), measured, then clamped to the viewport; flips below the
+   header when there is no room above it. */
+function initTooltips(){
+  const ths = [...document.querySelectorAll("thead th[data-tip]")];
+  if(!ths.length) return;
+
+  const tip = document.createElement("div");
+  tip.className = "col-tip";
+  tip.id = "col-tip";
+  tip.setAttribute("role", "tooltip");
+  document.body.appendChild(tip);
+
+  // wrap the label text (not the sort arrow) so it can get the dotted underline
+  ths.forEach(th=>{
+    if(th.querySelector(".th-lbl")) return;
+    const nodes = [...th.childNodes].filter(n=>!(n.nodeType===1 && n.classList && n.classList.contains("arrow")));
+    const wrap = document.createElement("span");
+    wrap.className = "th-lbl";
+    nodes.forEach(n=>{ th.removeChild(n); wrap.appendChild(n); });
+    th.insertBefore(wrap, th.firstChild);
+    th.setAttribute("tabindex","0");
+    th.setAttribute("aria-describedby","col-tip");
+  });
+
+  let current = null;
+
+  const place = ()=>{
+    if(!current) return;
+    const r = current.getBoundingClientRect();
+    const tw = tip.offsetWidth, thh = tip.offsetHeight;
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const gap = 8, edge = 12;
+
+    // horizontally: centre on the header, then clamp so the box stays on-screen
+    let left = r.left + r.width/2 - tw/2;
+    left = Math.max(edge, Math.min(left, vw - tw - edge));
+    // caret x = where the header's centre falls inside the box
+    tip.style.setProperty("--caret-x", Math.max(10, Math.min(tw - 10, r.left + r.width/2 - left)) + "px");
+
+    // vertically: above the header, unless that would leave the viewport.
+    // When the sticky header is pinned to the top there is no room above, but opening
+    // below would cover the first data rows — so still open above and let the box
+    // tuck against the top edge (it is short enough that nothing important is lost).
+    // Pinned: the sticky header is at the viewport top, so there is no room above
+    // and the box would be clipped. Opening below is fully readable; it only covers
+    // the first row or two for as long as the pointer stays on the header.
+    const pinned = r.top < thh + gap + edge;
+    const above = !pinned && r.top - thh - gap >= edge;
+    const top = above
+      ? r.top - thh - gap
+      : Math.min(r.bottom + gap, vh - thh - edge);
+    tip.style.left = left + "px";
+    tip.style.top = top + "px";
+    tip.classList.toggle("above", above);
+    tip.classList.toggle("below", !above);
+  };
+
+  const show = th=>{
+    current = th;
+    tip.innerHTML = th.dataset.tip;            // markup allowed: <b> for emphasis
+    tip.classList.remove("show");                // reset so the fade replays
+    void tip.offsetWidth;                        // force reflow
+    tip.classList.add("show");
+    place();
+    // position once more after the fade-in transition has started, in case wrapping changed the height
+    requestAnimationFrame(place);
+  };
+  const hide = ()=>{
+    current = null;
+    tip.classList.remove("show");
+    ths.forEach(t=>t.classList.remove("tip-open"));
+  };
+
+  // set when a touch tap opened the tooltip; the synthetic click that follows is swallowed
+  let suppressClickUntil = 0;
+
+  ths.forEach(th=>{
+    // stop the sort from firing on the tap that merely opened the tooltip
+    th.addEventListener("click", e=>{
+      if(performance.now() < suppressClickUntil){ e.stopImmediatePropagation(); e.preventDefault(); }
+    }, true);
+    th.addEventListener("pointerenter", e=>{ if(e.pointerType!=="touch") show(th); });
+    th.addEventListener("pointerleave", e=>{ if(e.pointerType!=="touch" && !th.classList.contains("tip-open")) hide(); });
+    th.addEventListener("focus", ()=>show(th));
+    th.addEventListener("blur", ()=>{ if(!th.classList.contains("tip-open")) hide(); });
+
+    // touch devices have no hover: tap toggles the tooltip, tap again sorts
+    th.addEventListener("pointerdown", e=>{
+      if(e.pointerType==="touch"){
+        const was = th.classList.contains("tip-open");
+        hide();
+        if(!was){ th.classList.add("tip-open"); show(th); e.preventDefault(); suppressClickUntil = performance.now() + 400; }
+      }
+    });
+
+    th.addEventListener("keydown", e=>{
+      if(e.key==="Escape"){ hide(); return; }
+      // <th> has no native click on Enter/Space; trigger the same handler the mouse uses
+      if((e.key==="Enter" || e.key===" ") && th.dataset.sort){
+        e.preventDefault();
+        th.click();
+      }
+    });
+  });
+
+  // re-position while open if the page scrolls or the viewport changes
+  window.addEventListener("scroll", ()=>{ if(current) place(); }, {passive:true, capture:true});
+  window.addEventListener("resize", ()=>{ if(current) place(); }, {passive:true});
+
+  // dismiss when tapping elsewhere on a touch device
+  document.addEventListener("pointerdown", e=>{
+    if(e.pointerType==="touch" && !ths.some(t=>t.contains(e.target))) hide();
+  }, {passive:true});
+}
+
 function init(){
   renderKpis();
   renderTable();
@@ -1360,6 +1520,7 @@ function init(){
   renderArch();
   renderCalc();
   renderApi();
+  initTooltips();
 
   const provSel = $("#prov-filter");
   Object.entries(PROVIDERS).forEach(([k,v])=>{
@@ -1444,6 +1605,7 @@ function init(){
     if(mq.addEventListener) mq.addEventListener("change", onChange);
     else if(mq.addListener) mq.addListener(onChange);
   }
+
 }
 
 document.addEventListener("DOMContentLoaded", init);
