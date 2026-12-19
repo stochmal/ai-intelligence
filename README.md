@@ -71,6 +71,10 @@ Add a `PROVIDERS` entry if you introduce a new vendor, and update the `Snapshot`
 
 Pushing to `main` **redeploys automatically** via GitHub Pages (~30–60 s). No CI workflow file is needed; `.nojekyll` skips the Jekyll build.
 
+## Feedback
+
+Spotted a stale price, a wrong score, or a model that should be listed? Corrections and tips welcome on X → **[@AI_GPT42](https://x.com/AI_GPT42)**. Scores move weekly and independent listings sometimes settle days after launch, so corrections are genuinely useful.
+
 ## Caveats
 
 This is a **static snapshot**, not a live feed. Scores are not comparable across index versions — v5 was a hard reset that pushed most open-weight models down, and the December 2026 v5.1 re-index reads roughly three points lower than v5.0.2. Model names are trademarks of their respective owners.
