@@ -551,7 +551,7 @@
           <th data-sort="output" data-tip="Standard-tier list price for 1M output tokens, including reasoning or thinking tokens. Usually the bigger cost driver on reasoning models — often 3–10× the input rate.">Output $/1M <span class="arrow">↕</span></th>
           <th data-sort="cache" data-tip="Price per 1M input tokens that hit the provider's prompt cache — often 90–95% below the standard input rate. <b>—</b> = no cache price is published. A high cache hit rate is the single easiest way to cut a bill.">Cached in <span class="arrow">↕</span></th>
           <th data-sort="blend" data-tip="A single price that blends input and output for rough comparison: (3 × input + output) ÷ 4, i.e. a typical 3:1 input-to-output ratio. If your workload is output-heavy your effective rate will be higher than this.">Blended* <span class="arrow">↕</span></th>
-          <th data-sort="value" data-tip="Intelligence points per dollar of blended cost: score ÷ blended price. Higher = more intelligence per dollar. Good for high-volume routing; less meaningful for tasks where only the smartest model will do.">Score / $ <span class="arrow">↕</span></th>
+          <th data-sort="value" data-tip="Intelligence points per dollar of blended cost: score ÷ blended price. Higher = more intelligence per dollar. Good for high-volume routing; less meaningful for tasks where only the smartest model will do. <b>Per token, not per task</b> — a verbose model can rank well here and still cost more per completed job (DeepSeek Flash is the clearest example).">Score / $ <span class="arrow">↕</span></th>
           <th data-sort="ctx" data-tip="Maximum tokens a single request may contain (input + output). Many providers surcharge above ~200K input tokens, and effective quality can degrade well before the stated maximum.">Context <span class="arrow">↕</span></th>
           <th class="nosort" data-tip="✓ = open weights — you can download, fine-tune and self-host the model. — = closed, API-only.">Open</th>
           <th class="nosort" data-tip="The workload this model is a sensible default for, given its score, price and latency. A routing hint, not a benchmark.">Best for</th>
@@ -676,6 +676,7 @@
     <div class="note-card">
       <h3><span>⚖️</span> Token price ≠ task cost</h3>
       <p>A model that burns 4× the reasoning tokens can cost more per task than a pricier-per-token peer. Two models at the same index score can differ 2–3× in cost per completed task — check verbosity and tool-call behaviour before committing.</p>
+      <p><b>Worked example:</b> DeepSeek V4.1 Flash 1214 kept its per-token price but Artificial Analysis measured 235k output tokens per index task against a 141k median, pushing cost per task to $0.97 — about 43% more than the previous checkpoint for a 7-point score gain.</p>
     </div>
     <div class="note-card">
       <h3><span>🔁</span> Routing rule of thumb</h3>
@@ -688,7 +689,7 @@
     </div>
     <div class="note-card">
       <h3><span>⚠️</span> Data caveats</h3>
-      <p>Scores and prices move weekly and this page is a static snapshot. Verify against the provider's pricing page before budgeting. Gemini 4 Argon is deprecated and auto-routes to Carbon. Every score here is Index v5.0.2; the v5.1 re-index (Dec 2026) reads roughly three points lower, so Gemini Helium's <em>est.</em> score is mapped onto v5.0.2 from its v5.1 result. Parameter entries marked <em>est.</em> are reported rather than lab-confirmed. DeepSeek Flash and Helium were added 19 Dec 2026; the other rows were last verified 6 Dec.</p>
+      <p>Scores and prices move weekly and this page is a static snapshot. Verify against the provider's pricing page before budgeting. Gemini 4 Argon is deprecated and auto-routes to Carbon. Every score here is Index v5.0.2; the v5.1 re-index (Dec 2026) reads roughly three points lower, so Gemini Helium's <em>est.</em> score is mapped onto v5.0.2 from its v5.1 result. Parameter entries marked <em>est.</em> are reported rather than lab-confirmed. DeepSeek Flash and Helium were added 19 Dec 2026; the other rows were last verified 6 Dec. DeepSeek Flash's score was corrected 41 → 38 on 19 Dec 2026 to match Artificial Analysis's settled listing (early launch-week reporting had said 41); the model is unusually verbose, so its Score / $ overstates its per-task value.</p>
     </div>
     <div class="note-card">
       <h3><span>📚</span> Primary sources</h3>
@@ -836,12 +837,12 @@ const MODELS = [
    total:750, active:null, arch:"Loop MoE", confirmed:false,
    detail:"~750B total parameters (reported), active count undisclosed. Loop Transformer: layers 27–54 run twice with shared weights (26 + 28×2 + 24 effective depth) instead of stacking more layers. Built on the GLM-5 MoE base with DeepSeek Sparse Attention."},
 
-  {id:"dsflash41", name:"DeepSeek V4.1 Flash 1214", provider:"deepseek", score:41,
+  {id:"dsflash41", name:"DeepSeek V4.1 Flash 1214", provider:"deepseek", score:38,
    input:0.30, output:1.20, cache:0.006, ctx:1000000, tier:"mid", open:true,
-   sub:"Peak rate — off-peak is half price · MIT weights",
-   use:"Cheapest credible agent model; computer use, tool loops",
+   sub:"Peak rate — off-peak half · very verbose (235k tok/task)",
+   use:"Cheapest per-token agent model — watch verbosity",
    total:552, active:16, arch:"MoE", confirmed:true,
-   detail:"552B total / 16B active per decoded token (8B during prefill) — ≈2.9% active — plus a 196B Engram lookup-table memory (~763B on disk). Causal Encoder–Decoder: 20 encoder layers feed 20 decoder layers whose global KV cache is projected from the final encoder states; CSA2 compressed sparse attention, SWA bounded replay and FP4 KV caching keep the KV cache at ~890 bytes per token. 384 routed experts, native vision, MIT-licensed open weights. The 1214 checkpoint adds parallel tool calling and long-horizon computer use; 41 on v5.0.2 at max effort, up from 32 for the October build."},
+   detail:"552B total / 16B active per decoded token (8B during prefill) — ≈2.9% active — plus a 196B Engram lookup-table memory (~763B on disk). Causal Encoder–Decoder: 20 encoder layers feed 20 decoder layers whose global KV cache is projected from the final encoder states; CSA2 compressed sparse attention, SWA bounded replay and FP4 KV caching keep the KV cache at ~890 bytes per token. 384 routed experts, native vision, MIT-licensed open weights. The 1214 checkpoint adds parallel tool calling and long-horizon computer use. Scores 38 on v5.0.2 at max effort (up from 31 for the October 1017 build). Caveat: Artificial Analysis measured 235k output tokens per index task against a 141k median — 'very verbose' — at $0.97 per task, up ~43% on the previous checkpoint despite an unchanged per-token price. A cheap token is not a cheap task: the 1214 gains lean partly on spending more tokens per turn."},
 
   {id:"grok47", name:"Grok 4.7", provider:"xai", score:35,
    input:2, output:6, cache:0.50, ctx:500000, tier:"mid", open:false,
