@@ -4,7 +4,9 @@ A single, self-contained HTML page that maps every frontier and mid-tier LLM you
 
 Use it to decide what to route to which model — not just which model is smartest.
 
-**Open `ai_intelligence_pricing.html` in any browser.** No build step, no server, no dependencies, no network calls.
+**Live:** https://stochmal.github.io/ai-intelligence/
+
+Or open `index.html` in any browser. No build step, no server, no dependencies, no network calls — it works offline.
 
 ## What's in it
 
