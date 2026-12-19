@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Models — Intelligence vs API Cost (Dec 2026)</title>
+<style>
+  :root{
+    --bg:#0b0f17;
+    --surface:#121826;
+    --surface-2:#182032;
+    --surface-3:#1e2740;
+    --border:#26314a;
+    --border-soft:#1c2436;
+    --text:#e8edf7;
+    --muted:#94a3b8;
+    --subtle:#64748b;
+    --accent:#60a5fa;
+    --accent-soft:rgba(96,165,250,.12);
+    --good:#34d399;
+    --good-soft:rgba(52,211,153,.12);
+    --warn:#fbbf24;
+    --warn-soft:rgba(251,191,36,.12);
+    --bad:#f87171;
+    --bad-soft:rgba(248,113,113,.12);
+    --radius:14px;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    /* theme-dependent extras */
+    --h1-a:#f1f5f9; --h1-b:#c7d2fe; --h1-c:#93c5fd;
+    --glow-1:rgba(96,165,250,.10); --glow-2:rgba(167,139,250,.08);
+    --shadow:0 10px 30px rgba(0,0,0,.25);
+    --accent-line:rgba(96,165,250,.28);
+    --chip-on:#bfdbfe;
+    --row-hover:rgba(96,165,250,.055);
+    --tag-ow:#a7f3d0; --tag-ow-br:rgba(52,211,153,.3); --tag-ow-bg:rgba(52,211,153,.09);
+    --tag-dep:#fecaca; --tag-dep-br:rgba(248,113,113,.28); --tag-dep-bg:rgba(248,113,113,.08);
+    --money-out:#c7d2fe;
+    --link:#93c5fd; --link-br:rgba(147,197,253,.4);
+    --code-bg:#0d1320; --code-fg:#c9d6ee;
+    --code-c:#5b6b87; --code-s:#7dd3fc; --code-k:#c4b5fd; --code-m:#fca5a5;
+    --axis:#64748b; --grid:#1e2740; --pt-lbl:#cbd5e1;
+  }
+
+  /* ---------- light theme ---------- */
+  html[data-theme="light"]{
+    --bg:#f6f8fc;
+    --surface:#ffffff;
+    --surface-2:#f4f7fc;
+    --surface-3:#e9eef7;
+    --border:#dbe3ef;
+    --border-soft:#e8edf6;
+    --text:#0f172a;
+    --muted:#475569;
+    --subtle:#64748b;
+    --accent:#2563eb;
+    --accent-soft:rgba(37,99,235,.10);
+    --good:#059669;
+    --good-soft:rgba(5,150,105,.10);
+    --warn:#b45309;
+    --warn-soft:rgba(180,83,9,.10);
+    --bad:#dc2626;
+    --bad-soft:rgba(220,38,38,.10);
+    --h1-a:#0f172a; --h1-b:#1e3a8a; --h1-c:#2563eb;
+    --glow-1:rgba(37,99,235,.07); --glow-2:rgba(139,92,246,.06);
+    --shadow:0 6px 20px rgba(15,23,42,.07);
+    --accent-line:rgba(37,99,235,.35);
+    --chip-on:#1d4ed8;
+    --row-hover:rgba(37,99,235,.06);
+    --tag-ow:#047857; --tag-ow-br:rgba(5,150,105,.35); --tag-ow-bg:rgba(5,150,105,.09);
+    --tag-dep:#b91c1c; --tag-dep-br:rgba(220,38,38,.3); --tag-dep-bg:rgba(220,38,38,.07);
+    --money-out:#1e40af;
+    --link:#1d4ed8; --link-br:rgba(29,78,216,.45);
+    --code-bg:#0f172a; --code-fg:#e2e8f0;
+    --code-c:#64748b; --code-s:#7dd3fc; --code-k:#c4b5fd; --code-m:#fca5a5;
+    --axis:#64748b; --grid:#e2e8f0; --pt-lbl:#334155;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 12% -8%, var(--glow-1), transparent 60%),
+      radial-gradient(900px 500px at 92% 0%, var(--glow-2), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    transition:background-color .25s ease, color .25s ease;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:80px;
+  }
+  .wrap{max-width:1560px;margin:0 auto;padding:0 18px}
+
+  /* ---------- header ---------- */
+  header{padding:34px 0 10px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);background:var(--accent-soft);
+    border:1px solid var(--accent-line);
+    padding:5px 11px;border-radius:999px;font-weight:600;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px rgba(52,211,153,.18)}
+  h1{
+    font-size:clamp(26px,3.4vw,42px);line-height:1.12;margin:16px 0 10px;
+    letter-spacing:-.02em;font-weight:750;
+    background:linear-gradient(100deg,var(--h1-a) 10%,var(--h1-b) 55%,var(--h1-c) 95%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lede{max-width:900px;color:var(--muted);font-size:15.5px;margin:0 0 22px}
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .pill{
+    font-size:12.5px;color:var(--muted);background:var(--surface);
+    border:1px solid var(--border);border-radius:8px;padding:6px 11px;
+    display:inline-flex;gap:7px;align-items:center;
+  }
+  .pill b{color:var(--text);font-weight:650}
+  .pill .mono{font-family:var(--mono);font-size:11.5px}
+
+  /* ---------- kpi cards ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:26px 0 30px}
+  .kpi{
+    background:linear-gradient(180deg,var(--surface-2),var(--surface));
+    border:1px solid var(--border);border-radius:var(--radius);
+    padding:16px 17px;position:relative;overflow:hidden;
+  }
+  .kpi::after{
+    content:"";position:absolute;inset:0 0 auto 0;height:2px;
+    background:linear-gradient(90deg,var(--accent),transparent);
+    opacity:.55;
+  }
+  .kpi .label{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--subtle);font-weight:650}
+  .kpi .value{font-size:24px;font-weight:750;margin:7px 0 3px;letter-spacing:-.01em}
+  .kpi .sub{font-size:12.5px;color:var(--muted)}
+  .kpi .value .sm{font-size:14px;font-weight:600;color:var(--muted)}
+
+  /* ---------- sections ---------- */
+  section{margin:34px 0}
+  .sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
+  h2{font-size:19px;margin:0;letter-spacing:-.01em;font-weight:700}
+  h2 .num{color:var(--accent);font-family:var(--mono);font-size:13px;margin-right:9px;opacity:.9}
+  .hint{font-size:12.5px;color:var(--subtle)}
+
+  .card{
+    background:linear-gradient(180deg,var(--surface-2),var(--surface));
+    border:1px solid var(--border);border-radius:var(--radius);
+    padding:18px;
+    box-shadow:var(--shadow);
+  }
+
+  /* ---------- controls ---------- */
+  .controls{
+    display:flex;flex-wrap:wrap;gap:9px;align-items:center;
+    margin-bottom:14px;
+  }
+  .search{
+    flex:1 1 240px;min-width:200px;display:flex;align-items:center;gap:8px;
+    background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px 12px;
+  }
+  .search svg{flex:none;opacity:.6}
+  .search input{
+    background:none;border:none;outline:none;color:var(--text);
+    font-size:14px;width:100%;font-family:inherit;
+  }
+  .search input::placeholder{color:var(--subtle)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{
+    font-size:12.5px;font-weight:600;color:var(--muted);
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:999px;padding:7px 13px;cursor:pointer;
+    transition:.16s ease;user-select:none;
+  }
+  .chip:hover{color:var(--text);border-color:var(--muted)}
+  .chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--chip-on)}
+  select{
+    background:var(--surface);border:1px solid var(--border);color:var(--text);
+    border-radius:10px;padding:9px 11px;font-size:13px;font-family:inherit;cursor:pointer;
+    outline:none;
+  }
+  select:focus{border-color:var(--accent)}
+
+  /* ---------- table ---------- */
+  .table-wrap{
+    overflow:auto;border:1px solid var(--border);border-radius:var(--radius);
+    background:var(--surface);
+  }
+  table{border-collapse:separate;border-spacing:0;width:100%;min-width:1120px}
+  thead th{
+    position:sticky;top:0;z-index:2;background:var(--surface-2);
+    font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--subtle);font-weight:700;text-align:left;
+    padding:13px 14px;border-bottom:1px solid var(--border);
+    white-space:nowrap;cursor:pointer;user-select:none;
+  }
+  thead th:hover{color:var(--muted)}
+  thead th.nosort{cursor:default}
+  thead th .arrow{opacity:.45;font-size:10px;margin-left:4px}
+  thead th.sorted .arrow{opacity:1;color:var(--accent)}
+  tbody td{
+    padding:13px 14px;border-bottom:1px solid var(--border-soft);
+    font-size:13.5px;vertical-align:middle;
+  }
+  tbody tr{transition:background .15s ease}
+  tbody tr:hover{background:var(--row-hover)}
+  tbody tr:last-child td{border-bottom:none}
+  .model{display:flex;flex-direction:column;gap:3px;min-width:210px}
+  .model .name{font-weight:650;color:var(--text);display:flex;align-items:center;gap:8px}
+  .model .tag{
+    font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    padding:2px 6px;border-radius:5px;background:var(--surface-3);color:var(--muted);
+    border:1px solid var(--border);
+  }
+  .model .tag.ow{color:var(--tag-ow);border-color:var(--tag-ow-br);background:var(--tag-ow-bg)}
+  .model .tag.dep{color:var(--tag-dep);border-color:var(--tag-dep-br);background:var(--tag-dep-bg)}
+  .model .sub{font-size:11.5px;color:var(--subtle)}
+  .prov{display:flex;align-items:center;gap:7px;font-weight:600;font-size:13px;white-space:nowrap}
+  .prov i{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+  .num{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+  .money{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .money.out{color:var(--money-out)}
+  .muted{color:var(--subtle)}
+  .score-cell{min-width:150px}
+  .params{display:flex;flex-direction:column;gap:1px;min-width:96px}
+  .params .p-main{font-family:var(--mono);font-size:13px;font-weight:650;color:var(--text);white-space:nowrap}
+  .params .p-main .p-x{font-size:10px;font-weight:600;color:var(--subtle);text-transform:uppercase;letter-spacing:.05em}
+  .params .p-sub{font-family:var(--mono);font-size:10.5px;color:var(--subtle);white-space:nowrap}
+  .params .p-none{font-family:var(--mono);font-size:11.5px;color:var(--subtle);font-style:italic}
+  .params .est{font-style:normal;font-size:10px;color:var(--warn);text-transform:uppercase;letter-spacing:.05em}
+  .score-top{display:flex;align-items:center;gap:9px}
+  .score-val{font-family:var(--mono);font-weight:700;font-size:15px;width:34px;text-align:right}
+  .score-cell .est{font-size:9.5px;font-weight:700;color:var(--warn);text-transform:uppercase;letter-spacing:.05em}
+  .bar{height:6px;border-radius:999px;background:var(--surface-3);flex:1;overflow:hidden;min-width:60px}
+  .bar > span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#3b82f6,#22d3ee);transition:width .4s ease}
+  .bar.mid > span{background:linear-gradient(90deg,#60a5fa,#818cf8)}
+  .bar.low > span{background:linear-gradient(90deg,#64748b,#94a3b8)}
+  .ctx{font-family:var(--mono);font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .open-ic{font-size:13px}
+  .open-ic.yes{color:var(--good)}
+  .open-ic.no{color:var(--subtle)}
+  .use{font-size:12.5px;color:var(--muted);max-width:280px}
+  .rank{font-family:var(--mono);font-size:11.5px;color:var(--subtle);text-align:right;width:30px}
+  .empty{padding:30px;text-align:center;color:var(--subtle);font-size:14px}
+
+  /* ---------- chart ---------- */
+  .chart-card{padding:18px 18px 10px}
+  .chart-head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:8px;height:8px;border-radius:50%}
+  #scatter{width:100%;height:auto;display:block;overflow:visible}
+  .axis-lbl{fill:var(--axis);font-size:10.5px;font-family:var(--mono)}
+  .grid-l{stroke:var(--grid);stroke-width:1}
+  .pt{transition:r .15s ease;cursor:pointer}
+  .pt-lbl{fill:var(--pt-lbl);font-size:10.5px;font-family:var(--mono);pointer-events:none}
+  .quad{fill-opacity:.05;stroke:transparent}
+
+  /* ---------- architecture ---------- */
+  .arch-summary{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:12px;margin-bottom:16px;
+  }
+  .as-card{
+    background:linear-gradient(180deg,var(--surface-2),var(--surface));
+    border:1px solid var(--border);border-radius:var(--radius);
+    padding:14px 16px;
+  }
+  .as-card .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--subtle);font-weight:650}
+  .as-card .v{font-family:var(--mono);font-size:22px;font-weight:750;margin-top:5px;letter-spacing:-.01em}
+  .as-card .v small{font-size:12px;color:var(--muted);font-weight:600}
+  .as-card .d{font-size:11.5px;color:var(--subtle);margin-top:2px}
+
+  .arch-controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:14px}
+  .arch-controls select{
+    background:var(--surface);border:1px solid var(--border);color:var(--text);
+    border-radius:10px;padding:7px 11px;font-size:12.5px;font-family:inherit;cursor:pointer;outline:none;
+  }
+
+  .arch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+  .arch-card{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--radius);overflow:hidden;
+    transition:border-color .18s ease, transform .18s ease;
+  }
+  .arch-card:hover{border-color:var(--muted);transform:translateY(-2px)}
+  .arch-card.open{border-color:var(--accent)}
+  .arch-card.disclosed .arch-top{border-left:3px solid var(--accent)}
+  .arch-card.unknown .arch-top{border-left:3px solid var(--surface-3)}
+
+  .arch-top{
+    display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+    padding:14px 16px;cursor:pointer;user-select:none;
+    border-left:3px solid transparent;
+  }
+  .arch-name{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .arch-name .n{font-weight:650;font-size:14px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .arch-name .n .who{font-size:11px;font-weight:600;color:var(--subtle)}
+  .arch-name .a{font-size:11.5px;color:var(--subtle)}
+  .arch-badge{
+    flex:none;font-family:var(--mono);font-size:10.5px;font-weight:700;
+    padding:3px 8px;border-radius:6px;white-space:nowrap;
+    background:var(--surface-3);color:var(--muted);border:1px solid var(--border);
+  }
+  .arch-badge.moe{background:var(--accent-soft);color:var(--chip-on);border-color:var(--accent)}
+  .arch-badge.unknown{color:var(--subtle)}
+
+  .arch-body{display:none;padding:0 16px 15px}
+  .arch-card.open .arch-body{display:block}
+
+  .arch-nums{
+    display:flex;flex-wrap:wrap;gap:18px;
+    padding:12px 0;margin-bottom:12px;
+    border-top:1px solid var(--border-soft);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .an .k{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--subtle);font-weight:650}
+  .an .v{font-family:var(--mono);font-size:17px;font-weight:750;margin-top:2px}
+  .an .v.na{color:var(--subtle);font-weight:500;font-size:14px}
+
+  /* sparsity bar: how much of the model is dormant per token */
+  .spar-wrap{margin:0 0 14px}
+  .spar-head{display:flex;justify-content:space-between;font-size:10.5px;color:var(--subtle);margin-bottom:5px}
+  .spar-head b{font-family:var(--mono);color:var(--muted);font-weight:650}
+  .spar-track{height:9px;border-radius:999px;background:var(--surface-3);overflow:hidden;display:flex}
+  .spar-track .active-part{
+    height:100%;border-radius:999px;
+    background:linear-gradient(90deg,var(--accent),#22d3ee);
+    min-width:3px;
+  }
+  .spar-track .rest{height:100%;background:repeating-linear-gradient(45deg,transparent,transparent 4px,rgba(148,163,184,.16) 4px,rgba(148,163,184,.16) 8px)}
+  .spar-note{font-size:11px;color:var(--subtle);margin-top:6px;line-height:1.5}
+
+  .arch-detail{font-size:12.5px;line-height:1.65;color:var(--muted);margin:0}
+  .arch-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+  .arch-foot span{
+    font-size:10.5px;font-weight:600;color:var(--muted);
+    background:var(--surface-3);border:1px solid var(--border);
+    border-radius:5px;padding:3px 7px;
+  }
+
+  /* ---------- calculator ---------- */
+  .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .calc .full{grid-column:1/-1}
+  .field label{display:block;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--subtle);font-weight:650;margin-bottom:6px}
+  .field select,.field input{
+    width:100%;background:var(--surface);border:1px solid var(--border);
+    color:var(--text);border-radius:10px;padding:10px 12px;font-size:14px;
+    font-family:inherit;outline:none;
+  }
+  .field input:focus,.field select:focus{border-color:var(--accent)}
+  .field .note{font-size:11.5px;color:var(--subtle);margin-top:5px}
+  .result{
+    background:linear-gradient(135deg,rgba(96,165,250,.13),rgba(167,139,250,.08));
+    border:1px solid rgba(96,165,250,.3);border-radius:var(--radius);
+    padding:18px;display:flex;flex-wrap:wrap;gap:26px;align-items:center;
+  }
+  .res-block .k{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:650}
+  .res-block .v{font-family:var(--mono);font-size:28px;font-weight:750;letter-spacing:-.02em;margin-top:4px}
+  .res-block .v small{font-size:13px;color:var(--muted);font-weight:600}
+  .res-block .d{font-size:12px;color:var(--subtle);margin-top:2px}
+
+  /* ---------- api section ---------- */
+  .api-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .api-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+  .api-card .top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 15px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+  .api-card .top .t{display:flex;align-items:center;gap:8px;font-weight:650;font-size:13.5px}
+  .api-card .top .t i{width:8px;height:8px;border-radius:50%}
+  .copy{
+    font-size:11.5px;font-weight:600;color:var(--muted);background:var(--surface-3);
+    border:1px solid var(--border);border-radius:7px;padding:4px 9px;cursor:pointer;
+    font-family:inherit;
+  }
+  .copy:hover{color:var(--text)}
+  .copy.done{color:var(--good);border-color:rgba(52,211,153,.35)}
+  pre{
+    margin:0;padding:14px 15px;overflow:auto;font-family:var(--mono);
+    font-size:11.5px;line-height:1.65;color:var(--code-fg);
+    background:var(--code-bg);tab-size:2;
+  }
+  pre .c{color:var(--code-c)}
+  pre .s{color:var(--code-s)}
+  pre .k{color:var(--code-k)}
+  pre .m{color:var(--code-m)}
+
+  /* ---------- notes ---------- */
+  .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .note-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+  .note-card h3{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:8px}
+  .note-card h3 span{font-size:15px}
+  .note-card p,.note-card li{font-size:13px;color:var(--muted);margin:0 0 7px}
+  .note-card ul{margin:0;padding-left:18px}
+  .note-card a{color:var(--link);text-decoration:none;border-bottom:1px dotted var(--link-br)}
+  .note-card a:hover{border-bottom-style:solid}
+  .src{font-size:11.5px;color:var(--subtle);font-family:var(--mono);margin-top:6px}
+  footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--border);color:var(--subtle);font-size:12px}
+  code.inline{font-family:var(--mono);font-size:12px;background:var(--surface-3);padding:1px 6px;border-radius:5px;color:var(--text)}
+
+  /* ---------- theme toggle ---------- */
+  .theme-toggle{
+    position:fixed;top:16px;right:16px;z-index:100;
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--surface);border:1px solid var(--border);
+    color:var(--text);border-radius:999px;padding:8px 14px;
+    font-family:inherit;font-size:12.5px;font-weight:650;cursor:pointer;
+    box-shadow:var(--shadow);
+    transition:transform .15s ease,border-color .15s ease,background-color .25s ease,color .25s ease;
+  }
+  .theme-toggle:hover{transform:translateY(-1px);border-color:var(--muted)}
+  .theme-toggle:active{transform:translateY(0)}
+  .theme-toggle svg{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .theme-toggle .sun{display:none}
+  .theme-toggle .moon{display:block}
+  html[data-theme="light"] .theme-toggle .sun{display:block}
+  html[data-theme="light"] .theme-toggle .moon{display:none}
+  .theme-toggle .lbl::after{content:"Light"}
+  html[data-theme="light"] .theme-toggle .lbl::after{content:"Dark"}
+
+  @media(max-width:760px){
+    thead th{padding:11px 11px}
+    tbody td{padding:11px 11px}
+    .use{max-width:180px}
+    .theme-toggle{padding:7px 11px;font-size:12px;top:12px;right:12px}
+    .theme-toggle .lbl{display:none}
+  }
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+  <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+  <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <span class="lbl"></span>
+</button>
+
+<script>
+/* Apply the saved theme before first paint so there is no flash of the wrong mode. */
+(function(){
+  try{
+    var saved = localStorage.getItem("aipricing-theme");
+    var prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+    var theme = saved || (prefersLight ? "light" : "dark");
+    if(theme === "light") document.documentElement.setAttribute("data-theme", "light");
+  }catch(e){ /* storage blocked: fall back to default dark */ }
+})();
+</script>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow"><span class="dot"></span> Live data · refreshed 19 Dec 2026</span>
+  <h1>AI model intelligence vs API cost</h1>
+  <p class="lede">
+    Every frontier and mid-tier model you can call directly over an API, ranked by independent intelligence
+    and mapped to its real token price. Use it to decide what to route to which model — not just which model is smartest.
+  </p>
+  <div class="meta-row">
+    <span class="pill">Index <b>Artificial Analysis Intelligence Index v5.0.2</b></span>
+    <span class="pill">Prices <b>Standard tier, USD per 1M tokens</b></span>
+    <span class="pill">Models <b><span id="pill-count">0</span> listed</b></span>
+    <span class="pill">Snapshot <b class="mono">2026-12-19</b></span>
+  </div>
+</header>
+
+<div class="kpis" id="kpis"></div>
+
+<!-- ============ CONTROLS + TABLE ============ -->
+<section id="table">
+  <div class="sec-head">
+    <h2><span class="num">01</span>Model comparison</h2>
+    <span class="hint">Click a column header to sort · prices are list rates, before caching</span>
+  </div>
+
+  <div class="controls">
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path>
+      </svg>
+      <input id="q" type="search" placeholder="Filter models, providers, notes…" autocomplete="off" />
+    </div>
+    <div class="chips" id="tier-chips">
+      <button class="chip on" data-tier="all">All</button>
+      <button class="chip" data-tier="frontier">Frontier</button>
+      <button class="chip" data-tier="mid">Mid-tier</button>
+      <button class="chip" data-tier="budget">Budget</button>
+      <button class="chip" data-tier="open">Open weights</button>
+    </div>
+    <select id="prov-filter" aria-label="Filter by provider">
+      <option value="all">All providers</option>
+    </select>
+    <select id="sort-select" aria-label="Sort models">
+      <option value="score">Sort: intelligence</option>
+      <option value="blend">Sort: blended price</option>
+      <option value="value">Sort: best value</option>
+      <option value="input">Sort: input price</option>
+      <option value="output">Sort: output price</option>
+      <option value="ctx">Sort: context window</option>
+    </select>
+  </div>
+
+  <div class="table-wrap">
+    <table id="models-table">
+      <thead>
+        <tr>
+          <th class="nosort">#</th>
+          <th data-sort="name">Model <span class="arrow">↕</span></th>
+          <th data-sort="provider">Provider <span class="arrow">↕</span></th>
+          <th data-sort="score" class="sorted">Intelligence <span class="arrow">↓</span></th>
+          <th data-sort="active">Parameters <span class="arrow">↕</span></th>
+          <th data-sort="input">Input $/1M <span class="arrow">↕</span></th>
+          <th data-sort="output">Output $/1M <span class="arrow">↕</span></th>
+          <th data-sort="cache">Cached in <span class="arrow">↕</span></th>
+          <th data-sort="blend">Blended* <span class="arrow">↕</span></th>
+          <th data-sort="value">Score / $ <span class="arrow">↕</span></th>
+          <th data-sort="ctx">Context <span class="arrow">↕</span></th>
+          <th class="nosort">Open</th>
+          <th class="nosort">Best for</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden>No models match those filters.</div>
+  </div>
+  <p class="hint" style="margin-top:10px">
+    * Blended = 3:1 input-to-output ratio: <code class="inline">(3 × input + output) / 4</code>.
+    Score / $ = intelligence points per dollar of blended cost — higher is better value.
+  </p>
+</section>
+
+<!-- ============ CHART ============ -->
+<section id="chart">
+  <div class="sec-head">
+    <h2><span class="num">02</span>Intelligence vs price</h2>
+    <span class="hint">X axis is logarithmic · bubble size = context window</span>
+  </div>
+  <div class="card chart-card">
+    <div class="chart-head">
+      <div class="legend" id="chart-legend"></div>
+      <div class="legend"><span><i style="background:#60a5fa"></i> Frontier</span><span><i style="background:#818cf8"></i> Mid</span><span><i style="background:#64748b"></i> Budget</span></div>
+    </div>
+    <svg id="scatter" viewBox="0 0 1000 430" role="img" aria-label="Scatter plot of intelligence against blended price"></svg>
+  </div>
+</section>
+
+<!-- ============ ARCHITECTURE ============ -->
+<section id="arch">
+  <div class="sec-head">
+    <h2><span class="num">03</span>Architecture &amp; parameters</h2>
+    <span class="hint">Total vs active parameters · click a card for the full breakdown</span>
+  </div>
+
+  <div class="arch-summary" id="arch-summary"></div>
+
+  <div class="arch-controls">
+    <div class="chips" id="arch-chips">
+      <button class="chip on" data-arch="all">All</button>
+      <button class="chip" data-arch="moe">MoE disclosed</button>
+      <button class="chip" data-arch="undisclosed">Undisclosed</button>
+    </div>
+    <select id="arch-sort" aria-label="Sort architecture cards">
+      <option value="active">Sort: active params</option>
+      <option value="total">Sort: total params</option>
+      <option value="ratio">Sort: sparsity ratio</option>
+      <option value="score">Sort: intelligence</option>
+    </select>
+  </div>
+
+  <div class="arch-grid" id="arch-grid"></div>
+</section>
+
+<!-- ============ CALCULATOR ============ -->
+<section id="calc">
+  <div class="sec-head">
+    <h2><span class="num">04</span>Cost calculator</h2>
+    <span class="hint">Estimate a monthly bill from your token mix</span>
+  </div>
+  <div class="card">
+    <div class="calc">
+      <div class="field">
+        <label for="calc-model">Model</label>
+        <select id="calc-model"></select>
+      </div>
+      <div class="field">
+        <label for="calc-in">Input tokens / month</label>
+        <input id="calc-in" type="number" value="3000000" min="0" step="100000" />
+        <div class="note">Prompts, documents, retrieved context</div>
+      </div>
+      <div class="field">
+        <label for="calc-out">Output tokens / month</label>
+        <input id="calc-out" type="number" value="1000000" min="0" step="100000" />
+        <div class="note">Includes reasoning tokens — often the real cost driver</div>
+      </div>
+      <div class="field">
+        <label for="calc-cache">Cache hit rate</label>
+        <select id="calc-cache">
+          <option value="0">0% (no caching)</option>
+          <option value="0.5" selected>50% (typical agent loop)</option>
+          <option value="0.75">75% (stable system prompt)</option>
+          <option value="0.9">90% (long repeated context)</option>
+        </select>
+      </div>
+    </div>
+    <div class="result" id="calc-result" style="margin-top:18px"></div>
+  </div>
+</section>
+
+<!-- ============ API ============ -->
+<section id="api">
+  <div class="sec-head">
+    <h2><span class="num">05</span>Call them directly</h2>
+    <span class="hint">Minimal working requests · replace <code class="inline">YOUR_KEY</code></span>
+  </div>
+  <div class="api-grid" id="api-grid"></div>
+</section>
+
+<!-- ============ NOTES ============ -->
+<section id="notes">
+  <div class="sec-head">
+    <h2><span class="num">06</span>How to read this</h2>
+  </div>
+  <div class="notes">
+    <div class="note-card">
+      <h3><span>🧠</span> What the score means</h3>
+      <p>The Artificial Analysis Intelligence Index v5.0.2 averages nine held-out evaluations across four equal-weight categories: knowledge work, coding, science and general reasoning. Scores are not comparable across index versions — v5 was a hard reset that pushed most open-weight models down.</p>
+      <p class="src">artificialanalysis.ai/intelligence-index</p>
+    </div>
+    <div class="note-card">
+      <h3><span>💸</span> What the prices exclude</h3>
+      <ul>
+        <li>Batch, flex and priority-tier discounts (often 50% off)</li>
+        <li>Long-context surcharges above ~200K–272K input tokens</li>
+        <li>Fast / ultrafast speed multipliers (up to 2–4×)</li>
+        <li>Prompt-cache write costs and image/video token rates</li>
+      </ul>
+    </div>
+    <div class="note-card">
+      <h3><span>⚖️</span> Token price ≠ task cost</h3>
+      <p>A model that burns 4× the reasoning tokens can cost more per task than a pricier-per-token peer. Two models at the same index score can differ 2–3× in cost per completed task — check verbosity and tool-call behaviour before committing.</p>
+    </div>
+    <div class="note-card">
+      <h3><span>🔁</span> Routing rule of thumb</h3>
+      <ul>
+        <li><b>Frontier</b> — hard reasoning, long-horizon agents, science</li>
+        <li><b>Mid</b> — production coding, extraction, RAG at scale</li>
+        <li><b>Budget</b> — classification, summarisation, high-volume chat</li>
+        <li><b>Cache everything</b> — cached input is often 90–95% cheaper</li>
+      </ul>
+    </div>
+    <div class="note-card">
+      <h3><span>⚠️</span> Data caveats</h3>
+      <p>Scores and prices move weekly and this page is a static snapshot. Verify against the provider's pricing page before budgeting. Gemini 4 Argon is deprecated and auto-routes to Carbon. Every score here is Index v5.0.2; the v5.1 re-index (Dec 2026) reads roughly three points lower, so Gemini Helium's <em>est.</em> score is mapped onto v5.0.2 from its v5.1 result. Parameter entries marked <em>est.</em> are reported rather than lab-confirmed. DeepSeek Flash and Helium were added 19 Dec 2026; the other rows were last verified 6 Dec.</p>
+    </div>
+    <div class="note-card">
+      <h3><span>📚</span> Primary sources</h3>
+      <p>
+        <a href="https://artificialanalysis.ai/intelligence-index" target="_blank" rel="noopener">Artificial Analysis</a> ·
+        <a href="https://openai.com/api/pricing/" target="_blank" rel="noopener">OpenAI</a> ·
+        <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Anthropic</a> ·
+        <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Google Gemini</a> ·
+        <a href="https://docs.x.ai/" target="_blank" rel="noopener">xAI</a> ·
+        <a href="https://www.deepseek.com/" target="_blank" rel="noopener">DeepSeek</a>
+      </p>
+      <p class="src">Snapshot compiled 2026-12-19 · USD, standard tier, per 1M tokens</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Built as a single self-contained HTML file. No external scripts, fonts or network calls — open it offline.
+  Model names are trademarks of their respective owners.
+</footer>
+
+</div>
+
+<script>
+/* ============================================================
+   DATA — snapshot 2026-12-19
+   score   : Artificial Analysis Intelligence Index v5.0.2
+   scoreEst: true = score mapped onto v5.0.2 from a v5.1 result (see detail)
+   input   : USD per 1M input tokens, standard tier
+   output  : USD per 1M output tokens
+   cache   : USD per 1M cached input tokens (null = not published)
+   ctx     : context window in tokens
+   tier    : frontier | mid | budget
+   open    : open weights?
+   ============================================================ */
+const PROVIDERS = {
+  anthropic:{name:"Anthropic", color:"#d97757"},
+  openai:{name:"OpenAI", color:"#10a37f"},
+  google:{name:"Google", color:"#4285f4"},
+  xai:{name:"xAI", color:"#94a3b8"},
+  moonshot:{name:"Moonshot AI", color:"#7c3aed"},
+  minimax:{name:"MiniMax", color:"#e11d48"},
+  zai:{name:"Z.ai", color:"#f59e0b"},
+  mistral:{name:"Mistral", color:"#f97316"},
+  deepseek:{name:"DeepSeek", color:"#38bdf8"},
+  alibaba:{name:"Alibaba", color:"#ea6ea1"}
+};
+
+const MODELS = [
+  /* arch fields:
+     total   : total parameters (B) or null if undisclosed
+     active  : active parameters per token (B) or null if undisclosed
+     arch    : short architecture label
+     detail  : full architecture note
+     confirmed: true = lab-published, false = reported/estimated, null = undisclosed
+  */
+  {id:"fable52", name:"Claude Fable 5.2", provider:"anthropic", score:65,
+   input:8, output:40, cache:0.20, ctx:1000000, tier:"frontier", open:false,
+   sub:"Max effort · 1M ctx · 128K max out",
+   use:"Hardest reasoning, long-horizon agents, research",
+   total:null, active:null, arch:"Undisclosed", confirmed:null,
+   detail:"Anthropic publishes no parameter count for any Claude model. Long-horizon reasoning with adaptive thinking; 1M context, 128K max output, 200K free-tier-style cache retention."},
+
+  {id:"astra62", name:"GPT-6.2 Astra", provider:"openai", score:62,
+   input:8, output:40, cache:0.40, ctx:1050000, tier:"frontier", open:false,
+   sub:"1.05M ctx · 922K in / 128K out",
+   use:"Complex professional work, science, multi-step agents",
+   total:null, active:null, arch:"Undisclosed", confirmed:null,
+   detail:"OpenAI publishes no parameter count; circulating ~10T MoE figures are unconfirmed rumour, not company data. 1.05M context with 922K input / 128K output."},
+
+  {id:"neon4", name:"Gemini 4 Neon", provider:"google", score:62,
+   input:3, output:15, cache:0.15, ctx:1000000, tier:"frontier", open:false,
+   sub:"1M ctx · xhigh thinking",
+   use:"Best frontier value: coding + agentic at ¼ the price",
+   total:null, active:null, arch:"Undisclosed", confirmed:null,
+   detail:"Google publishes no parameter counts. Model card states Neon is 'adapted from Gemini 4 Carbon' — same architecture and training data, tuned to spend fewer thinking tokens per turn."},
+
+  {id:"carbon4", name:"Gemini 4 Carbon", provider:"google", score:60,
+   input:4, output:20, cache:0.40, ctx:1000000, tier:"frontier", open:false,
+   sub:"Post-promo rate (was $2/$10 to 30 Nov)",
+   use:"Deep reasoning, cybersecurity, long repo coding",
+   total:null, active:null, arch:"Undisclosed", confirmed:null,
+   detail:"No published parameter count. Google describes it as the heaviest-reasoning tier of the Gemini 4 family; Neon and Hydrogen are both derived from it."},
+
+  {id:"opus55", name:"Claude Opus 5.5", provider:"anthropic", score:59,
+   input:4, output:20, cache:0.20, ctx:1000000, tier:"frontier", open:false,
+   sub:"20% cheaper than Opus 5 · 128K out",
+   use:"Agentic coding, computer use, knowledge work",
+   total:null, active:null, arch:"Undisclosed", confirmed:null,
+   detail:"No published parameter count. 1M context, 128K max output, fast mode available (up to 2.5x)."},
+
+  {id:"helium", name:"Gemini Helium", provider:"google", score:59, scoreEst:true,
+   input:1.50, output:7.50, cache:0.075, ctx:1000000, tier:"mid", open:false,
+   sub:"Succeeds Hydrogen · 40% fewer tokens · 251 tok/s",
+   use:"High-volume coding, parallel subagents, scoped edits",
+   total:null, active:null, arch:"Undisclosed", confirmed:null,
+   detail:"No published parameter count. Launched 18 Dec 2026 as the successor to Gemini 4 Hydrogen at the identical $1.50/$7.50 rate; Hydrogen stays on the API. Model ID gemini-helium; five thinking levels (minimal → xhigh), ~251 tok/s, 1,048,576-token context, implicit caching only at $0.075/1M. Cuts default output verbosity 40%+ vs Hydrogen. Scores 55 on Index v5.1 at xhigh — level with Claude Opus 5.5 at about a third of the cost per task. The est. score here maps that onto v5.0.2 (Hydrogen: 50 on v5.1 vs 54 on v5.0.2)."},
+
+  {id:"sol62", name:"GPT-6.2 Sol", provider:"openai", score:57,
+   input:2, output:10, cache:0.10, ctx:1050000, tier:"mid", open:false,
+   sub:"1.05M ctx · 128K out",
+   use:"Everyday production coding + agent scaling",
+   total:null, active:null, arch:"Undisclosed", confirmed:null,
+   detail:"No published parameter count. Same 1.05M context window as Astra at a quarter of the token price."},
+
+  {id:"sonnet55", name:"Claude Sonnet 5.5", provider:"anthropic", score:56,
+   input:2, output:10, cache:0.10, ctx:1000000, tier:"mid", open:false,
+   sub:"Same price as Sonnet 5, ~30% cheaper per task",
+   use:"Well-scoped tasks, terminal agents, high-volume work",
+   total:null, active:null, arch:"Undisclosed", confirmed:null,
+   detail:"No published parameter count. Runs 30%+ faster than Sonnet 5 with the same 1M context and 128K max output."},
+
+  {id:"hydrogen4", name:"Gemini 4 Hydrogen", provider:"google", score:54,
+   input:1.50, output:7.50, cache:0.075, ctx:1000000, tier:"mid", open:false,
+   sub:"Succeeded by Helium · still on API · free tier",
+   use:"Legacy fast tier — Helium is faster at the same price",
+   total:null, active:null, arch:"Undisclosed", confirmed:null,
+   detail:"No published parameter count. Officially 'adapted from Gemini 4 Carbon' for rapid execution; the only Gemini 4 model with a rate-limited free API tier. Replaced by Gemini Helium in the Gemini app on 18 Dec 2026; still served over the API."},
+
+  {id:"argon4", name:"Gemini 4 Argon", provider:"google", score:51,
+   input:4, output:20, cache:0.40, ctx:1000000, tier:"frontier", open:false, dep:true,
+   sub:"Deprecated — routes to Carbon",
+   use:"Legacy only; migrate to Carbon",
+   total:null, active:null, arch:"Undisclosed", confirmed:null,
+   detail:"No published parameter count. Deprecated; API requests automatically route to Gemini 4 Carbon."},
+
+  {id:"kimi31", name:"Kimi K3.1 Pro", provider:"moonshot", score:47,
+   input:2, output:10, cache:0.20, ctx:1000000, tier:"mid", open:true,
+   sub:"Top open-weight model · 1M ctx",
+   use:"Self-hostable frontier-class coding and agents",
+   total:2800, active:104, arch:"MoE", confirmed:true,
+   detail:"2.8T total / 104B active per token. 896 routed experts with 16 selected per token plus 2 shared experts. Kimi Delta Attention (KDA) hybrid with gated DeepSeek Sparse Attention; MoonViT-V2 vision encoder. Weights ~1.56 TB in MXFP4."},
+
+  {id:"m4", name:"MiniMax M4", provider:"minimax", score:47,
+   input:0.80, output:3.10, cache:0.05, ctx:1000000, tier:"mid", open:true,
+   sub:"66B active / 2.74T total · ties Kimi at ½ cost",
+   use:"Cheapest credible open-weight agent model",
+   total:2740, active:66, arch:"MoE", confirmed:true,
+   detail:"2.74T total / 66B active per token — ~2.4% sparsity, the sparsest model here. 68 layers, 384 routed experts (top-4) + 1 shared, all layers using MiniMax Sparse Attention 2 (MSA2). MFlashKV offloads KV cache to NVMe SSD; co-designed for Huawei Ascend silicon."},
+
+  {id:"glm54", name:"GLM-5.4", provider:"zai", score:42,
+   input:1.40, output:4.40, cache:0.26, ctx:1000000, tier:"mid", open:true,
+   sub:"Loop-transformer · 1M ctx",
+   use:"Cost-sensitive coding and web dev",
+   total:750, active:null, arch:"Loop MoE", confirmed:false,
+   detail:"~750B total parameters (reported), active count undisclosed. Loop Transformer: layers 27–54 run twice with shared weights (26 + 28×2 + 24 effective depth) instead of stacking more layers. Built on the GLM-5 MoE base with DeepSeek Sparse Attention."},
+
+  {id:"dsflash41", name:"DeepSeek V4.1 Flash 1214", provider:"deepseek", score:41,
+   input:0.30, output:1.20, cache:0.006, ctx:1000000, tier:"mid", open:true,
+   sub:"Peak rate — off-peak is half price · MIT weights",
+   use:"Cheapest credible agent model; computer use, tool loops",
+   total:552, active:16, arch:"MoE", confirmed:true,
+   detail:"552B total / 16B active per decoded token (8B during prefill) — ≈2.9% active — plus a 196B Engram lookup-table memory (~763B on disk). Causal Encoder–Decoder: 20 encoder layers feed 20 decoder layers whose global KV cache is projected from the final encoder states; CSA2 compressed sparse attention, SWA bounded replay and FP4 KV caching keep the KV cache at ~890 bytes per token. 384 routed experts, native vision, MIT-licensed open weights. The 1214 checkpoint adds parallel tool calling and long-horizon computer use; 41 on v5.0.2 at max effort, up from 32 for the October build."},
+
+  {id:"grok47", name:"Grok 4.7", provider:"xai", score:35,
+   input:2, output:6, cache:0.50, ctx:500000, tier:"mid", open:false,
+   sub:"500K ctx · doubles above 200K prompt",
+   use:"Real-time X data, agentic tool use",
+   total:null, active:null, arch:"Undisclosed", confirmed:null,
+   detail:"xAI publishes no parameter count; 'trillion-parameter' figures circulating are estimates, not confirmed. 500K context, with input and output rates doubling above a 200K-token prompt."},
+
+  {id:"mistral", name:"Mistral Large", provider:"mistral", score:25,
+   input:0.50, output:1.50, cache:null, ctx:128000, tier:"budget", open:true,
+   sub:"Dropped 38 → 25 on v5 re-index",
+   use:"EU-hosted compliance workloads, fast drafting",
+   total:1000, active:52, arch:"MoE", confirmed:true,
+   detail:"1T total / 52B active per token (Mistral Large 4, 'Le Chonk'). 128 routed experts + 1 shared, Pixtral-style 1.6B vision encoder, speculative-decoding draft heads. Open weights under the Mistral Ecosystem Open-Weight License."},
+
+  {id:"dsv4pro", name:"DeepSeek V4 Pro", provider:"deepseek", score:23,
+   input:1.32, output:3.96, cache:0.0036, ctx:128000, tier:"budget", open:true,
+   sub:"Peak rate — off-peak is half price",
+   use:"Cheapest deep reasoning; hours matter",
+   total:1600, active:49, arch:"MoE", confirmed:true,
+   detail:"1.6T total / 49B active per token (~3% sparsity). 61 layers of hybrid Compressed Sparse Attention + Heavily Compressed Attention, Manifold-Constrained Hyper-Connections, Muon optimiser; pre-trained on 32T+ tokens."}
+];
+
+/* derived values */
+MODELS.forEach(m=>{
+  m.blend = (3*m.input + m.output)/4;
+  m.value = m.blend>0 ? m.score/m.blend : 0;
+});
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const state = { tier:"all", provider:"all", q:"", sort:"score", dir:-1 };
+
+const $ = s => document.querySelector(s);
+const fmt$ = n => n===null||n===undefined ? "—" : "$"+(n>=1?n.toFixed(2):n.toFixed(n<0.01?4:3).replace(/0+$/,"").replace(/\.$/,""));
+const fmtC = n => n>=1000000 ? (n/1000000).toFixed(n%1000000?1:0).replace(/\.0$/,"")+"M" : Math.round(n/1000)+"K";
+const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ============================================================
+   KPI CARDS
+   ============================================================ */
+function renderKpis(){
+  const top = [...MODELS].sort((a,b)=>b.score-a.score)[0];
+  // "frontier-tier" here means the top three closed labs plus Moonshot — the cheapest
+  // genuinely frontier-priced model, not a budget-class open-weight steal.
+  const cheap = [...MODELS].filter(m=>m.tier==="frontier" || (m.tier==="mid" && !m.open)).sort((a,b)=>a.blend-b.blend)[0];
+  const value = [...MODELS].sort((a,b)=>b.value-a.value)[0];
+  const ow = MODELS.filter(m=>m.open).sort((a,b)=>b.score-a.score)[0];
+
+  const cards = [
+    {label:"Smartest model", value:esc(top.name), sub:`Intelligence ${top.score} · ${fmt$(top.blend)} blended`},
+    {label:"Cheapest frontier-tier", value:esc(cheap.name), sub:`${fmt$(cheap.blend)} blended · score ${cheap.score}`},
+    {label:"Best score per dollar", value:esc(value.name), sub:`${value.value.toFixed(1)} pts/$ · score ${value.score}`},
+    {label:"Strongest open weights", value:esc(ow.name), sub:`Score ${ow.score} · ${fmt$(ow.input)}/${fmt$(ow.output)} per 1M`}
+  ];
+
+  $("#kpis").innerHTML = cards.map(c=>`
+    <div class="kpi">
+      <div class="label">${c.label}</div>
+      <div class="value">${c.value}</div>
+      <div class="sub">${c.sub}</div>
+    </div>`).join("");
+}
+
+/* ============================================================
+   TABLE
+   ============================================================ */
+function filtered(){
+  let rows = MODELS.filter(m=>{
+    if(state.provider!=="all" && m.provider!==state.provider) return false;
+    if(state.tier==="open"){ if(!m.open) return false; }
+    else if(state.tier!=="all" && m.tier!==state.tier) return false;
+    if(state.q){
+      const hay = (m.name+" "+PROVIDERS[m.provider].name+" "+m.use+" "+m.sub).toLowerCase();
+      if(!hay.includes(state.q)) return false;
+    }
+    return true;
+  });
+  const dir = state.dir;
+  const key = state.sort;
+  rows.sort((a,b)=>{
+    let av, bv;
+    if(key==="name"){ av=a.name; bv=b.name; return dir * av.localeCompare(bv); }
+    if(key==="provider"){ av=PROVIDERS[a.provider].name; bv=PROVIDERS[b.provider].name; return dir*av.localeCompare(bv); }
+    if(key==="cache"){ av=a.cache??Infinity; bv=b.cache??Infinity; }
+    else if(key==="active"){ av=a.active??Infinity; bv=b.active??Infinity; }
+    else { av=a[key]; bv=b[key]; }
+    return dir * (av-bv);
+  });
+  return rows;
+}
+
+/* parameters cell: shows active/total when published, otherwise a muted note */
+function paramCell(m){
+  if(m.active !== null && m.active !== undefined){
+    const tot = m.total !== null && m.total !== undefined ? fmtB(m.total) : "?";
+    const est = m.confirmed === false ? " <span class=\"est\">est.</span>" : "";
+    return `<div class="params">
+      <span class="p-main">${fmtB(m.active)} <span class="p-x">active</span></span>
+      <span class="p-sub">/ ${tot} total${est}</span>
+    </div>`;
+  }
+  if(m.total !== null && m.total !== undefined){
+    return `<div class="params">
+      <span class="p-main">${fmtB(m.total)}</span>
+      <span class="p-sub">${m.arch}${m.confirmed===false?" · est.":""}</span>
+    </div>`;
+  }
+  return `<div class="params"><span class="p-none">not published</span><span class="p-sub">closed weights</span></div>`;
+}
+
+const fmtB = n => n >= 1000 ? (n/1000).toFixed(n%1000?1:0).replace(/\.0$/,"")+"T" : (n%1?n.toFixed(1):n)+"B";
+
+function renderTable(){
+  const rows = filtered();
+  const tb = $("#tbody");
+  $("#empty").hidden = rows.length>0;
+  $("#pill-count").textContent = MODELS.length;
+
+  tb.innerHTML = rows.map((m,i)=>{
+    const p = PROVIDERS[m.provider];
+    const barClass = m.score>=55?"":(m.score>=40?"mid":"low");
+    const pct = Math.max(4, Math.min(100, m.score/70*100));
+    return `
+    <tr data-id="${m.id}">
+      <td class="rank">${i+1}</td>
+      <td>
+        <div class="model">
+          <span class="name">${esc(m.name)}
+            ${m.open?'<span class="tag ow">open</span>':''}
+            ${m.dep?'<span class="tag dep">dep.</span>':''}
+          </span>
+          <span class="sub">${esc(m.sub)}</span>
+        </div>
+      </td>
+      <td><span class="prov"><i style="background:${p.color}"></i>${esc(p.name)}</span></td>
+      <td class="score-cell">
+        <div class="score-top">
+          <span class="score-val">${m.score}</span>${m.scoreEst?'<span class="est">est.</span>':''}
+          <span class="bar ${barClass}"><span style="width:${pct}%"></span></span>
+        </div>
+      </td>
+      <td>${paramCell(m)}</td>
+      <td class="money">${fmt$(m.input)}</td>
+      <td class="money out">${fmt$(m.output)}</td>
+      <td class="money muted">${m.cache===null?"—":fmt$(m.cache)}</td>
+      <td class="money">${fmt$(m.blend)}</td>
+      <td class="money">${m.value.toFixed(1)}</td>
+      <td class="ctx">${fmtC(m.ctx)}</td>
+      <td class="open-ic ${m.open?"yes":"no"}">${m.open?"✓":"—"}</td>
+      <td class="use">${esc(m.use)}</td>
+    </tr>`;
+  }).join("");
+
+  // sortable header indicator
+  document.querySelectorAll("thead th[data-sort]").forEach(th=>{
+    const active = th.dataset.sort===state.sort;
+    th.classList.toggle("sorted", active);
+    const arrow = th.querySelector(".arrow");
+    if(arrow) arrow.textContent = active ? (state.dir===-1?"↓":"↑") : "↕";
+  });
+}
+
+/* ============================================================
+   SCATTER
+   ============================================================ */
+const isLight = () => document.documentElement.getAttribute("data-theme") === "light";
+
+function renderChart(){
+  const svg = $("#scatter");
+  const W=1000, H=430, padL=76, padR=34, padT=26, padB=54;
+  const light = isLight();
+  const rows = MODELS.slice();
+  const prices = rows.map(m=>m.blend);
+  const lo = Math.min(...prices), hi = Math.max(...prices);
+  const logLo = Math.log10(lo*0.8), logHi = Math.log10(hi*1.25);
+  const x = p => padL + (Math.log10(p)-logLo)/(logHi-logLo)*(W-padL-padR);
+  const y = s => H-padB - (s/70)*(H-padB-padT);
+
+  let out = "";
+  // grid + y labels
+  for(let s=20;s<=70;s+=10){
+    out += `<line class="grid-l" x1="${padL}" y1="${y(s)}" x2="${W-padR}" y2="${y(s)}"/>`;
+    out += `<text class="axis-lbl" x="${padL-10}" y="${y(s)+4}" text-anchor="end">${s}</text>`;
+  }
+  // x labels
+  const ticks=[0.5,1,2,3,5,10,20,40];
+  ticks.forEach(t=>{
+    if(t<lo*0.8||t>hi*1.25) return;
+    out += `<line class="grid-l" x1="${x(t)}" y1="${padT}" x2="${x(t)}" y2="${H-padB}" stroke-dasharray="2 5"/>`;
+    out += `<text class="axis-lbl" x="${x(t)}" y="${H-padB+18}" text-anchor="middle">$${t}</text>`;
+  });
+  out += `<text class="axis-lbl" x="${(padL+W-padR)/2}" y="${H-12}" text-anchor="middle">Blended price per 1M tokens (log)</text>`;
+  out += `<text class="axis-lbl" x="18" y="${(padT+H-padB)/2}" text-anchor="middle" transform="rotate(-90 18 ${(padT+H-padB)/2})">Intelligence Index</text>`;
+
+  // points — bubbles first, labels second (so text sits on top)
+  const pts = rows.map(m=>({
+    m,
+    cx: x(m.blend),
+    cy: y(m.score),
+    r: 4 + Math.min(7, Math.log10(m.ctx/100000)*3),
+    // stronger saturation on white so the points do not look washed out
+    color: light
+      ? (m.tier==="frontier" ? "#2563eb" : (m.tier==="mid" ? "#4f46e5" : "#64748b"))
+      : (m.tier==="frontier" ? "#60a5fa" : (m.tier==="mid" ? "#818cf8" : "#64748b"))
+  }));
+
+  const ring = light ? "#ffffff" : "#0b0f17";
+  pts.forEach(p=>{
+    out += `<circle class="pt" cx="${p.cx}" cy="${p.cy}" r="${p.r}" fill="${p.color}" fill-opacity="${light?0.9:0.75}" stroke="${ring}" stroke-width="1.5"><title>${esc(p.m.name)} — score ${p.m.score}, ${fmt$(p.m.blend)}/1M blended</title></circle>`;
+  });
+
+  // label placement: keep labels inside the plot, then resolve vertical
+  // collisions by nudging neighbours apart within the same column
+  const LH = 12.5;
+  const labelW = t => t.length * 6.1;
+  pts.forEach(p=>{
+    const txt = shortName(p.m.name);
+    const w = labelW(txt);
+    const leftSpace = p.cx - padL, rightSpace = (W-padR) - p.cx;
+    let anchor = "start", dx = p.r + 7;
+    if (rightSpace < w + 12 && leftSpace > rightSpace) { anchor = "end"; dx = -(p.r + 7); }
+    else if (anchor === "start" && rightSpace < w + 12) { anchor = "end"; dx = -(p.r + 7); }
+    p.txt = txt; p.anchor = anchor; p.dx = dx;
+    p.lx = p.cx + dx;
+    p.ly = p.cy + 4;                 // baseline
+  });
+
+  // group labels whose horizontal extents overlap, then push apart
+  const box = p => {
+    const w = labelW(p.txt);
+    const x0 = p.anchor === "end" ? p.lx - w : p.lx;
+    return { x0, x1: x0 + w, y0: p.ly - LH + 2, y1: p.ly + 3 };
+  };
+
+  for (let iter = 0; iter < 40; iter++) {
+    let moved = false;
+    const boxes = pts.map(box);
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        const a = boxes[i], b = boxes[j];
+        const overlapX = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0);
+        const overlapY = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0);
+        if (overlapX > -2 && overlapY > 0) {
+          const push = (overlapY + 1.5) / 2;
+          const ai = pts[i], bj = pts[j];
+          // move the lower label down, upper one up
+          if (ai.ly <= bj.ly) { ai.ly -= push; bj.ly += push; }
+          else { ai.ly += push; bj.ly -= push; }
+          moved = true;
+          boxes[i] = box(ai); boxes[j] = box(bj);
+        }
+      }
+    }
+    if (!moved) break;
+  }
+
+  // keep every label inside the plot area
+  pts.forEach(p=>{
+    p.ly = Math.max(padT + LH, Math.min(H - padB - 4, p.ly));
+  });
+
+  pts.forEach(p=>{
+    out += `<text class="pt-lbl" x="${p.lx.toFixed(1)}" y="${p.ly.toFixed(1)}" text-anchor="${p.anchor}">${esc(p.txt)}</text>`;
+  });
+
+  svg.innerHTML = out;
+
+  // legend: all providers
+  $("#chart-legend").innerHTML = Object.values(PROVIDERS).map(p=>
+    `<span><i style="background:${p.color}"></i>${esc(p.name)}</span>`).join("");
+
+  // the bubble legend in the markup uses fixed light-mode colours, so swap them too
+  const tierLegend = document.querySelector(".chart-head .legend:last-of-type");
+  if(tierLegend){
+    tierLegend.innerHTML =
+      `<span><i style="background:${light?"#2563eb":"#60a5fa"}"></i> Frontier</span>` +
+      `<span><i style="background:${light?"#4f46e5":"#818cf8"}"></i> Mid</span>` +
+      `<span><i style="background:#64748b"></i> Budget</span>`;
+  }
+}
+
+function shortName(n){
+  return n.replace("Claude ","").replace("Gemini ","").replace("GPT-","GPT ").replace("Mistral Large","Mistral").replace("DeepSeek V4.1 Flash 1214","DeepSeek Flash");
+}
+
+/* ============================================================
+   CALCULATOR
+   ============================================================ */
+function renderCalc(){
+  const sel = $("#calc-model");
+  sel.innerHTML = [...MODELS].sort((a,b)=>b.score-a.score)
+    .map(m=>`<option value="${m.id}">${esc(m.name)} — ${fmt$(m.input)}/${fmt$(m.output)}</option>`).join("");
+
+  const run = ()=>{
+    const m = MODELS.find(x=>x.id===sel.value) || MODELS[0];
+    const inT = Math.max(0, +$("#calc-in").value||0) / 1e6;
+    const outT = Math.max(0, +$("#calc-out").value||0) / 1e6;
+    const hit = +$("#calc-cache").value;
+    const cacheRate = m.cache ?? m.input;
+    const inCost = inT * ((1-hit)*m.input + hit*cacheRate);
+    const outCost = outT * m.output;
+    const total = inCost + outCost;
+    const perTask = total / Math.max(1, Math.round(inT*1e6/1500));
+    $("#calc-result").innerHTML = `
+      <div class="res-block">
+        <div class="k">Monthly estimate</div>
+        <div class="v">$${total.toLocaleString(undefined,{maximumFractionDigits:2})}</div>
+        <div class="d">Input $${inCost.toFixed(2)} · output $${outCost.toFixed(2)}</div>
+      </div>
+      <div class="res-block">
+        <div class="k">Per 1M blended</div>
+        <div class="v">${fmt$(m.blend)} <small>USD</small></div>
+        <div class="d">At 3:1 input:output</div>
+      </div>
+      <div class="res-block">
+        <div class="k">≈ cost per 1.5K-token call</div>
+        <div class="v">$${perTask.toFixed(4)}</div>
+        <div class="d">${m.cache===null?"No cache discount published":(hit*100).toFixed(0)+"% of input cached"}</div>
+      </div>
+      <div class="res-block">
+        <div class="k">Intelligence</div>
+        <div class="v">${m.score}${m.scoreEst?'<small> est.</small>':''}<small>/100</small></div>
+        <div class="d">${m.value.toFixed(1)} points per blended $</div>
+      </div>`;
+  };
+  ["change","input"].forEach(ev=>{
+    sel.addEventListener(ev, run);
+    ["#calc-in","#calc-out","#calc-cache"].forEach(id=>$(id).addEventListener(ev, run));
+  });
+  run();
+}
+
+/* ============================================================
+   ARCHITECTURE
+   ============================================================ */
+const archState = { filter:"all", sort:"active", dir:1, open:new Set(["m4"]) };
+
+function archRows(){
+  let rows = MODELS.slice();
+  if(archState.filter==="moe") rows = rows.filter(m=>m.active!=null);
+  else if(archState.filter==="undisclosed") rows = rows.filter(m=>m.active==null && m.total==null);
+
+  const key = archState.sort, dir = archState.dir;
+  rows.sort((a,b)=>{
+    let av, bv;
+    if(key==="ratio"){
+      av = a.active!=null ? a.active/a.total : Infinity;
+      bv = b.active!=null ? b.active/b.total : Infinity;
+      // lower active share = sparser = more efficient
+    } else {
+      // models with no published figure always sink to the bottom
+      av = a[key] ?? Infinity; bv = b[key] ?? Infinity;
+    }
+    // higher intelligence is better; more parameters is not inherently "better",
+    // so capability sorts descending while raw sizes sort ascending
+    const flip = key === "score" ? -1 : 1;
+    return dir * flip * (av-bv);
+  });
+  return rows;
+}
+
+function renderArch(){
+  const known = MODELS.filter(m=>m.active!=null);
+  const sparsest = known.slice().sort((a,b)=>(a.active/a.total)-(b.active/b.total))[0];
+  const biggest = known.slice().sort((a,b)=>b.total-a.total)[0];
+  const smallestActive = known.slice().sort((a,b)=>a.active-b.active)[0];
+
+  $("#arch-summary").innerHTML = [
+    {k:"Disclosed MoE models", v:`${known.length}<small>/${MODELS.length}</small>`, d:"Publish total + active params"},
+    {k:"Largest total", v:`${fmtB(biggest.total)}<small> ${esc(biggest.name)}</small>`, d:`${fmtB(biggest.active)} active per token`},
+    {k:"Smallest active", v:`${fmtB(smallestActive.active)}<small> ${esc(smallestActive.name)}</small>`, d:`of ${fmtB(smallestActive.total)} total`},
+    {k:"Sparsest ratio", v:`${(100*(1-sparsest.active/sparsest.total)).toFixed(1)}<small>% dormant</small>`, d:`${esc(sparsest.name)} — ${fmtB(sparsest.active)}/${fmtB(sparsest.total)}`}
+  ].map(c=>`<div class="as-card">
+      <div class="k">${c.k}</div>
+      <div class="v">${c.v}</div>
+      <div class="d">${c.d}</div>
+    </div>`).join("");
+
+  const rows = archRows();
+  $("#arch-grid").innerHTML = rows.map(m=>{
+    const p = PROVIDERS[m.provider];
+    const disclosed = m.active!=null;
+    const known2 = m.total!=null;
+    const ratio = disclosed ? m.active/m.total : null;
+    const pct = ratio!=null ? Math.max(1.2, ratio*100) : 0;
+    const cls = disclosed ? "disclosed" : (known2 ? "partial" : "unknown");
+    const openCls = archState.open.has(m.id) ? " open" : "";
+    const badge = disclosed
+      ? `<span class="arch-badge moe">MoE · ${(ratio*100).toFixed(1)}% active</span>`
+      : (known2
+          ? `<span class="arch-badge">${esc(m.arch)} · total only</span>`
+          : `<span class="arch-badge unknown">undisclosed</span>`);
+
+    const nums = disclosed
+      ? `<div class="an"><div class="k">Active / token</div><div class="v">${fmtB(m.active)}</div></div>
+         <div class="an"><div class="k">Total</div><div class="v">${fmtB(m.total)}</div></div>
+         <div class="an"><div class="k">Dormant</div><div class="v">${(100-ratio*100).toFixed(1)}%</div></div>`
+      : (known2
+          ? `<div class="an"><div class="k">Active / token</div><div class="v na">not published</div></div>
+             <div class="an"><div class="k">Total</div><div class="v">${fmtB(m.total)}${m.confirmed===false?" <span style=\"font-size:11px;color:var(--subtle)\">est.</span>":""}</div></div>`
+          : `<div class="an"><div class="k">Active / token</div><div class="v na">not published</div></div>
+             <div class="an"><div class="k">Total</div><div class="v na">not published</div></div>`);
+
+    const spar = disclosed
+      ? `<div class="spar-wrap">
+           <div class="spar-head"><span>Parameters touched per token</span><b>${fmtB(m.active)} of ${fmtB(m.total)}</b></div>
+           <div class="spar-track"><span class="active-part" style="width:${pct}%"></span><span class="rest" style="flex:1"></span></div>
+           <div class="spar-note">${(100-ratio*100).toFixed(1)}% of weights are dormant on any given token — the router picks a small subset of experts per layer.</div>
+         </div>`
+      : "";
+
+    return `<div class="arch-card ${cls}${openCls}" data-arch-id="${m.id}">
+      <div class="arch-top" role="button" tabindex="0" aria-expanded="${archState.open.has(m.id)}">
+        <div class="arch-name">
+          <span class="n">${esc(m.name)} <span class="who" style="color:${p.color}">●</span></span>
+          <span class="a">${esc(m.arch)}${disclosed?" · "+fmtB(m.active)+" active":""}</span>
+        </div>
+        ${badge}
+      </div>
+      <div class="arch-body">
+        <div class="arch-nums">${nums}</div>
+        ${spar}
+        <p class="arch-detail">${esc(m.detail)}</p>
+        <div class="arch-foot">
+          <span>ctx ${fmtC(m.ctx)}</span>
+          <span>${m.open?"open weights":"closed"}</span>
+          <span>score ${m.score}${m.scoreEst?" est.":""}</span>
+          ${m.confirmed===false?"<span>reported</span>":""}
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+
+  // wire expand/collapse
+  document.querySelectorAll(".arch-card .arch-top").forEach(top=>{
+    const toggle = ()=>{
+      const card = top.closest(".arch-card");
+      const id = card.dataset.archId;
+      if(archState.open.has(id)) archState.open.delete(id);
+      else archState.open.add(id);
+      card.classList.toggle("open");
+      top.setAttribute("aria-expanded", card.classList.contains("open"));
+    };
+    top.addEventListener("click", toggle);
+    top.addEventListener("keydown", e=>{
+      if(e.key==="Enter" || e.key===" "){ e.preventDefault(); toggle(); }
+    });
+  });
+}
+
+/* ============================================================
+   API SNIPPETS
+   ============================================================ */
+const SNIPPETS = [
+  {prov:"openai", title:"OpenAI · Responses API", file:"openai.py", code:
+`<span class="k">from</span> openai <span class="k">import</span> OpenAI
+client = OpenAI(api_key=<span class="s">"YOUR_KEY"</span>)
+
+r = client.responses.create(
+    model=<span class="s">"gpt-6.2-astra"</span>,
+    input=<span class="s">"Summarise this contract."</span>,
+    reasoning={<span class="s">"effort"</span>: <span class="s">"high"</span>},
+)
+<span class="k">print</span>(r.output_text)`},
+
+  {prov:"anthropic", title:"Anthropic · Messages API", file:"anthropic.py", code:
+`<span class="k">import</span> anthropic
+client = anthropic.Anthropic(api_key=<span class="s">"YOUR_KEY"</span>)
+
+msg = client.messages.create(
+    model=<span class="s">"claude-fable-5-2"</span>,
+    max_tokens=<span class="m">4096</span>,
+    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Refactor this module."</span>}],
+)
+<span class="k">print</span>(msg.content[<span class="m">0</span>].text)`},
+
+  {prov:"google", title:"Google · Gemini API (genai)", file:"gemini.py", code:
+`<span class="k">from</span> google <span class="k">import</span> genai
+
+client = genai.Client(api_key=<span class="s">"YOUR_KEY"</span>)
+r = client.models.generate_content(
+    model=<span class="s">"gemini-4-neon"</span>,
+    contents=<span class="s">"Explain this stack trace."</span>,
+)
+<span class="k">print</span>(r.text)`},
+
+  {prov:"xai", title:"xAI · Grok API", file:"xai.py", code:
+`<span class="k">from</span> xai <span class="k">import</span> client
+c = client.Client(api_key=<span class="s">"YOUR_KEY"</span>)
+
+r = c.chat.completions.create(
+    model=<span class="s">"grok-4.7"</span>,
+    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Analyse this dataset."</span>}],
+)
+<span class="k">print</span>(r.choices[<span class="m">0</span>].message.content)`},
+
+  {prov:"deepseek", title:"DeepSeek · OpenAI-compatible", file:"deepseek.py", code:
+`<span class="c"># Drop-in OpenAI SDK, base_url swapped</span>
+<span class="k">from</span> openai <span class="k">import</span> OpenAI
+client = OpenAI(
+    api_key=<span class="s">"YOUR_KEY"</span>,
+    base_url=<span class="s">"https://api.deepseek.com"</span>,
+)
+r = client.chat.completions.create(
+    model=<span class="s">"deepseek-v4-pro"</span>,
+    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Write a SQL query."</span>}],
+)
+<span class="k">print</span>(r.choices[<span class="m">0</span>].message.content)`},
+
+  {prov:"moonshot", title:"Moonshot · Kimi API", file:"kimi.py", code:
+`<span class="k">from</span> openai <span class="k">import</span> OpenAI
+client = OpenAI(
+    api_key=<span class="s">"YOUR_KEY"</span>,
+    base_url=<span class="s">"https://api.moonshot.ai/v1"</span>,
+)
+r = client.chat.completions.create(
+    model=<span class="s">"kimi-k3.1-pro"</span>,
+    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Build this feature."</span>}],
+)
+<span class="k">print</span>(r.choices[<span class="m">0</span>].message.content)`}
+];
+
+function renderApi(){
+  $("#api-grid").innerHTML = SNIPPETS.map((s,i)=>{
+    const p = PROVIDERS[s.prov];
+    return `
+    <div class="api-card">
+      <div class="top">
+        <span class="t"><i style="background:${p.color}"></i>${esc(s.title)}</span>
+        <button class="copy" data-copy="${i}">copy</button>
+      </div>
+      <pre data-pre="${i}"><code>${s.code}</code></pre>
+    </div>`;
+  }).join("");
+
+  document.querySelectorAll(".copy").forEach(btn=>{
+    btn.addEventListener("click", async ()=>{
+      const pre = document.querySelector(`pre[data-pre="${btn.dataset.copy}"]`);
+      try{
+        await navigator.clipboard.writeText(pre.innerText);
+        btn.textContent="copied"; btn.classList.add("done");
+        setTimeout(()=>{btn.textContent="copy"; btn.classList.remove("done");},1600);
+      }catch(e){
+        btn.textContent="select text"; setTimeout(()=>btn.textContent="copy",1600);
+      }
+    });
+  });
+}
+
+/* ============================================================
+   WIRING
+   ============================================================ */
+function init(){
+  renderKpis();
+  renderTable();
+  renderChart();
+  renderArch();
+  renderCalc();
+  renderApi();
+
+  const provSel = $("#prov-filter");
+  Object.entries(PROVIDERS).forEach(([k,v])=>{
+    const o=document.createElement("option");
+    o.value=k; o.textContent=v.name;
+    provSel.appendChild(o);
+  });
+  provSel.addEventListener("change", e=>{ state.provider=e.target.value; renderTable(); });
+
+  $("#q").addEventListener("input", e=>{
+    state.q = e.target.value.trim().toLowerCase();
+    renderTable();
+  });
+
+  document.querySelectorAll("#tier-chips .chip").forEach(chip=>{
+    chip.addEventListener("click", ()=>{
+      document.querySelectorAll("#tier-chips .chip").forEach(c=>c.classList.remove("on"));
+      chip.classList.add("on");
+      state.tier = chip.dataset.tier;
+      renderTable();
+    });
+  });
+
+  // price-like columns read naturally ascending; capability columns descending
+  const defaultDir = k => ["input","output","cache","blend","active"].includes(k) ? 1 : -1;
+
+  document.querySelectorAll("thead th[data-sort]").forEach(th=>{
+    th.addEventListener("click", ()=>{
+      const k = th.dataset.sort;
+      if(state.sort===k){ state.dir *= -1; }
+      else { state.sort = k; state.dir = defaultDir(k); }
+      renderTable();
+      if($("#sort-select").value!==k) $("#sort-select").value = k;
+    });
+  });
+
+  $("#sort-select").addEventListener("change", e=>{
+    const k = e.target.value;
+    if(state.sort===k) return;
+    state.sort = k;
+    state.dir = defaultDir(k);
+    renderTable();
+  });
+
+  /* ---------- architecture controls ---------- */
+  document.querySelectorAll("#arch-chips .chip").forEach(chip=>{
+    chip.addEventListener("click", ()=>{
+      document.querySelectorAll("#arch-chips .chip").forEach(c=>c.classList.remove("on"));
+      chip.classList.add("on");
+      archState.filter = chip.dataset.arch;
+      renderArch();
+    });
+  });
+
+  $("#arch-sort").addEventListener("change", e=>{
+    archState.sort = e.target.value;
+    archState.dir = 1;
+    renderArch();
+  });
+
+  /* ---------- theme toggle ---------- */
+  const toggle = $("#theme-toggle");
+  const setTheme = theme => {
+    if(theme === "light") document.documentElement.setAttribute("data-theme", "light");
+    else document.documentElement.removeAttribute("data-theme");
+    try{ localStorage.setItem("aipricing-theme", theme); }catch(e){ /* ignore */ }
+    renderChart();           // chart colours are painted in JS, so redraw them
+  };
+  toggle.addEventListener("click", ()=>{
+    const isLight = document.documentElement.getAttribute("data-theme") === "light";
+    setTheme(isLight ? "dark" : "light");
+  });
+
+  // follow the OS preference only while the user has not made an explicit choice
+  if(window.matchMedia){
+    const mq = window.matchMedia("(prefers-color-scheme: light)");
+    const onChange = e => {
+      let saved = null;
+      try{ saved = localStorage.getItem("aipricing-theme"); }catch(err){}
+      if(!saved) setTheme(e.matches ? "light" : "dark");
+    };
+    if(mq.addEventListener) mq.addEventListener("change", onChange);
+    else if(mq.addListener) mq.addListener(onChange);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>

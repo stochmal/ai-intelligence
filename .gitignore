@@ -1,0 +1,30 @@
+# OS cruft
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Playwright / tooling artefacts
+test-results/
+playwright-report/
+*.png
+!docs/*.png
+
+# Python (if you add scripts later)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets — never commit these
+.env
+.env.*
+*.pem
+*.key
