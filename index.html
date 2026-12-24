@@ -492,17 +492,17 @@
 <div class="wrap">
 
 <header>
-  <span class="eyebrow"><span class="dot"></span> Live data · refreshed 19 Dec 2026</span>
+  <span class="eyebrow"><span class="dot"></span> Live data · refreshed 24 Dec 2026</span>
   <h1>AI model intelligence vs API cost</h1>
   <p class="lede">
     Every frontier and mid-tier model you can call directly over an API, ranked by independent intelligence
     and mapped to its real token price. Use it to decide what to route to which model — not just which model is smartest.
   </p>
   <div class="meta-row">
-    <span class="pill">Index <b>Artificial Analysis Intelligence Index v5.0.2</b></span>
+    <span class="pill">Index <b>Artificial Analysis Intelligence Index v5.1.1</b></span>
     <span class="pill">Prices <b>Standard tier, USD per 1M tokens</b></span>
     <span class="pill">Models <b><span id="pill-count">0</span> listed</b></span>
-    <span class="pill">Snapshot <b class="mono">2026-12-19</b></span>
+    <span class="pill">Snapshot <b class="mono">2026-12-24</b></span>
   </div>
 </header>
 
@@ -549,7 +549,7 @@
           <th class="nosort" data-tip="Row number in the current sort order. Re-sorts instantly when you change the sort or filter.">#</th>
           <th data-sort="name" data-tip="Model name as sold over the API. Tags: <b>open</b> = weights are publicly downloadable; <b>dep.</b> = deprecated, requests are auto-routed elsewhere. The grey line underneath is the variant or thinking level the price applies to.">Model <span class="arrow">↕</span></th>
           <th data-sort="provider" data-tip="Company that hosts and bills for the model. Open-weight models are priced at the reference host listed here; other providers and self-hosting will differ.">Provider <span class="arrow">↕</span></th>
-          <th data-sort="score" class="sorted" data-tip="Artificial Analysis Intelligence Index v5.0.2 at the model's top reasoning effort — nine held-out evaluations averaged across knowledge work, coding, science and general reasoning. Higher is better. <b>est.</b> marks a score mapped onto v5.0.2 from the newer v5.1 index rather than measured on it directly.">Intelligence <span class="arrow">↓</span></th>
+          <th data-sort="score" class="sorted" data-tip="Artificial Analysis Intelligence Index v5.1.1 at the model's top reasoning effort — nine held-out evaluations averaged across knowledge work, coding, science and general reasoning. Higher is better. Scores are not comparable across index versions.">Intelligence <span class="arrow">↓</span></th>
           <th data-sort="active" data-tip="Mixture-of-experts models activate only a fraction of their weights per token. Shows active per token over total parameters. <b>not published</b> means the lab discloses no figure; <b>est.</b> means it is reported rather than lab-confirmed.">Parameters <span class="arrow">↕</span></th>
           <th data-sort="input" data-tip="Standard-tier list price for 1M input tokens (prompts, documents, retrieved context), in USD. Excludes batch discounts, long-context surcharges and priority multipliers.">Input $/1M <span class="arrow">↕</span></th>
           <th data-sort="output" data-tip="Standard-tier list price for 1M output tokens, including reasoning or thinking tokens. Usually the bigger cost driver on reasoning models — often 3–10× the input rate.">Output $/1M <span class="arrow">↕</span></th>
@@ -665,7 +665,7 @@
   <div class="notes">
     <div class="note-card">
       <h3><span>🧠</span> What the score means</h3>
-      <p>The Artificial Analysis Intelligence Index v5.0.2 averages nine held-out evaluations across four equal-weight categories: knowledge work, coding, science and general reasoning. Scores are not comparable across index versions — v5 was a hard reset that pushed most open-weight models down.</p>
+      <p>The Artificial Analysis Intelligence Index v5.1.1 averages nine held-out evaluations across four equal-weight categories: knowledge work, coding, science and general reasoning. Scores are not comparable across index versions — v5 was a hard reset that pushed most open-weight models down, and the December 2026 v5.1 re-index replaced CritPt v2 with FrontierPhysics, reading roughly three points lower than v5.0.2. v5.1.1 then moved Terminal-Bench 4.1 and Terminal-Bench-Science to mini-swe-agent 3.1.0 with context auto-compaction, which mainly helped models that had been hitting the context ceiling mid-task.</p>
       <p class="src">artificialanalysis.ai/intelligence-index</p>
     </div>
     <div class="note-card">
@@ -680,7 +680,7 @@
     <div class="note-card">
       <h3><span>⚖️</span> Token price ≠ task cost</h3>
       <p>A model that burns 4× the reasoning tokens can cost more per task than a pricier-per-token peer. Two models at the same index score can differ 2–3× in cost per completed task — check verbosity and tool-call behaviour before committing.</p>
-      <p><b>Worked example:</b> DeepSeek V4.1 Flash 1214 kept its per-token price but Artificial Analysis measured 235k output tokens per index task against a 141k median, pushing cost per task to $0.97 — about 43% more than the previous checkpoint for a 7-point score gain.</p>
+      <p><b>Worked example:</b> DeepSeek V4.1 Flash 1214 kept its per-token price but Artificial Analysis measured 292k output tokens per index task against a 133k median for comparable open-weight models, pushing cost per task to $1.17. A cheap token is not a cheap task — this model's Score / $ still ranks near the top of the table while its cost per completed task is roughly 3× GPT-6.2 Sol's.</p>
     </div>
     <div class="note-card">
       <h3><span>🔁</span> Routing rule of thumb</h3>
@@ -693,7 +693,7 @@
     </div>
     <div class="note-card">
       <h3><span>⚠️</span> Data caveats</h3>
-      <p>Scores and prices move weekly and this page is a static snapshot. Verify against the provider's pricing page before budgeting. Gemini 4 Argon is deprecated and auto-routes to Carbon. Every score here is Index v5.0.2; the v5.1 re-index (Dec 2026) reads roughly three points lower, so Gemini Helium's <em>est.</em> score is mapped onto v5.0.2 from its v5.1 result. Parameter entries marked <em>est.</em> are reported rather than lab-confirmed. DeepSeek Flash and Helium were added 19 Dec 2026; the other rows were last verified 6 Dec. DeepSeek Flash's score was corrected 41 → 38 on 19 Dec 2026 to match Artificial Analysis's settled listing (early launch-week reporting had said 41); the model is unusually verbose, so its Score / $ overstates its per-task value.</p>
+      <p>Scores and prices move weekly and this page is a static snapshot. Verify against the provider's pricing page before budgeting. Every score here is <b>Index v5.1.1</b>, so the whole table was re-baselined on 24 Dec 2026 from the previous v5.0.2 snapshot — every row moved, most downward, and the two snapshots must not be mixed. v5.1.1's context auto-compaction raised DeepSeek V4.1 Flash 1214 from 38 to 40, and every row now carries a directly measured v5.1.1 score — no more <em>est.</em> mappings. Dropped since 19 Dec: Gemini 4 Argon (deprecated, auto-routes to Carbon), GPT-6.2 Astra (deprecated for GPT-6.3 Astra), Mistral Large and DeepSeek V4 Pro (both superseded). Parameter entries marked <em>est.</em> are reported rather than lab-confirmed. DeepSeek Flash is unusually verbose (292k output tokens per index task against a 133k median), so its Score / $ overstates its per-task value.</p>
     </div>
     <div class="note-card">
       <h3><span>📚</span> Primary sources</h3>
@@ -705,7 +705,7 @@
         <a href="https://docs.x.ai/" target="_blank" rel="noopener">xAI</a> ·
         <a href="https://www.deepseek.com/" target="_blank" rel="noopener">DeepSeek</a>
       </p>
-      <p class="src">Snapshot compiled 2026-12-19 · USD, standard tier, per 1M tokens</p>
+      <p class="src">Snapshot compiled 2026-12-24 · USD, standard tier, per 1M tokens</p>
     </div>
   </div>
 </section>
@@ -721,9 +721,9 @@
 
 <script>
 /* ============================================================
-   DATA — snapshot 2026-12-19
-   score   : Artificial Analysis Intelligence Index v5.0.2
-   scoreEst: true = score mapped onto v5.0.2 from a v5.1 result (see detail)
+   DATA — snapshot 2026-12-24
+   score   : Artificial Analysis Intelligence Index v5.1.1
+   scoreEst: true = score mapped onto another index version (unused in this snapshot)
    input   : USD per 1M input tokens, standard tier
    output  : USD per 1M output tokens
    cache   : USD per 1M cached input tokens (null = not published)
@@ -752,126 +752,146 @@ const MODELS = [
      detail  : full architecture note
      confirmed: true = lab-published, false = reported/estimated, null = undisclosed
   */
-  {id:"fable52", name:"Claude Fable 5.2", provider:"anthropic", score:65,
+  {id:"opus56", name:"Claude Opus 5.6", provider:"anthropic", score:65,
+   input:4, output:20, cache:0.20, ctx:1000000, tier:"frontier", open:false,
+   sub:"New · 21 Dec 2026 · same price as Opus 5.5",
+   use:"Hardest reasoning, long-horizon agents, research",
+   total:null, active:null, arch:"Undisclosed", confirmed:null,
+   detail:"Anthropic publishes no parameter count for any Claude model. Released 21 Dec 2026 at the same $4/$20 rate as Opus 5.5 and immediately took the top of the v5.1.1 index at 65. 1M context, 128K max output, fast mode available (up to 2.5x). Notably verbose: 200k output tokens per index task against a 62.8k median, at $11.54 per task."},
+
+  {id:"fable52", name:"Claude Fable 5.2", provider:"anthropic", score:62,
    input:8, output:40, cache:0.20, ctx:1000000, tier:"frontier", open:false,
    sub:"Max effort · 1M ctx · 128K max out",
    use:"Hardest reasoning, long-horizon agents, research",
    total:null, active:null, arch:"Undisclosed", confirmed:null,
-   detail:"Anthropic publishes no parameter count for any Claude model. Long-horizon reasoning with adaptive thinking; 1M context, 128K max output, 200K free-tier-style cache retention."},
+   detail:"Anthropic publishes no parameter count for any Claude model. Long-horizon reasoning with adaptive thinking; 1M context, 128K max output, 200K free-tier-style cache retention. Now second to Opus 5.6 at twice the price and roughly 3× the cost per task ($32.67)."},
 
-  {id:"astra62", name:"GPT-6.2 Astra", provider:"openai", score:62,
-   input:8, output:40, cache:0.40, ctx:1050000, tier:"frontier", open:false,
-   sub:"1.05M ctx · 922K in / 128K out",
+  {id:"astra63", name:"GPT-6.3 Astra", provider:"openai", score:61,
+   input:8, output:40, cache:0.40, ctx:1000000, tier:"frontier", open:false,
+   sub:"Succeeds 6.2 Astra (deprecated) · concise",
    use:"Complex professional work, science, multi-step agents",
    total:null, active:null, arch:"Undisclosed", confirmed:null,
-   detail:"OpenAI publishes no parameter count; circulating ~10T MoE figures are unconfirmed rumour, not company data. 1.05M context with 922K input / 128K output."},
+   detail:"OpenAI publishes no parameter count; circulating ~10T MoE figures are unconfirmed rumour, not company data. Released 11 Dec 2026; 1M context. The most token-efficient frontier model here — 52.6k output tokens per index task, about $8.71, versus 334k and $32.67 for Claude Fable 5.2 at a near-identical score."},
 
-  {id:"neon4", name:"Gemini 4 Neon", provider:"google", score:62,
+  {id:"neon4", name:"Gemini 4 Neon", provider:"google", score:59,
    input:3, output:15, cache:0.15, ctx:1000000, tier:"frontier", open:false,
    sub:"1M ctx · xhigh thinking",
    use:"Best frontier value: coding + agentic at ¼ the price",
    total:null, active:null, arch:"Undisclosed", confirmed:null,
    detail:"Google publishes no parameter counts. Model card states Neon is 'adapted from Gemini 4 Carbon' — same architecture and training data, tuned to spend fewer thinking tokens per turn."},
 
-  {id:"carbon4", name:"Gemini 4 Carbon", provider:"google", score:60,
-   input:4, output:20, cache:0.40, ctx:1000000, tier:"frontier", open:false,
-   sub:"Post-promo rate (was $2/$10 to 30 Nov)",
+  {id:"sonnet56", name:"Claude Sonnet 5.6", provider:"anthropic", score:59,
+   input:2, output:10, cache:0.10, ctx:1000000, tier:"mid", open:false,
+   sub:"New · 21 Dec 2026 · 1M ctx · 128K out",
+   use:"Agentic coding, terminal agents, high-volume work",
+   total:null, active:null, arch:"Undisclosed", confirmed:null,
+   detail:"No published parameter count. Released 21 Dec 2026 at the same $2/$10 rate as Sonnet 5.5 and scores level with Gemini 4 Neon — a frontier-class score at mid-tier pricing. 1M context, 128K max output. Runs verbose (223k output tokens per task, $7.96), so it is cheaper per token than per task."},
+
+  {id:"carbon4", name:"Gemini 4 Carbon", provider:"google", score:55,
+   input:4, output:20, cache:0.20, ctx:1000000, tier:"frontier", open:false,
+   sub:"1M ctx · high thinking",
    use:"Deep reasoning, cybersecurity, long repo coding",
    total:null, active:null, arch:"Undisclosed", confirmed:null,
-   detail:"No published parameter count. Google describes it as the heaviest-reasoning tier of the Gemini 4 family; Neon and Hydrogen are both derived from it."},
+   detail:"No published parameter count. Google describes it as the heaviest-reasoning tier of the Gemini 4 family; Neon and Hydrogen are both derived from it. Note the cached-input price is now $0.20/1M (it was $0.40 in the 19 Dec snapshot)."},
 
-  {id:"opus55", name:"Claude Opus 5.5", provider:"anthropic", score:59,
-   input:4, output:20, cache:0.20, ctx:1000000, tier:"frontier", open:false,
-   sub:"20% cheaper than Opus 5 · 128K out",
-   use:"Agentic coding, computer use, knowledge work",
-   total:null, active:null, arch:"Undisclosed", confirmed:null,
-   detail:"No published parameter count. 1M context, 128K max output, fast mode available (up to 2.5x)."},
-
-  {id:"helium", name:"Gemini Helium", provider:"google", score:59, scoreEst:true,
+  {id:"helium", name:"Gemini Helium", provider:"google", score:55,
    input:1.50, output:7.50, cache:0.075, ctx:1000000, tier:"mid", open:false,
    sub:"Succeeds Hydrogen · 40% fewer tokens · 251 tok/s",
    use:"High-volume coding, parallel subagents, scoped edits",
    total:null, active:null, arch:"Undisclosed", confirmed:null,
-   detail:"No published parameter count. Launched 18 Dec 2026 as the successor to Gemini 4 Hydrogen at the identical $1.50/$7.50 rate; Hydrogen stays on the API. Model ID gemini-helium; five thinking levels (minimal → xhigh), ~251 tok/s, 1,048,576-token context, implicit caching only at $0.075/1M. Cuts default output verbosity 40%+ vs Hydrogen. Scores 55 on Index v5.1 at xhigh — level with Claude Opus 5.5 at about a third of the cost per task. The est. score here maps that onto v5.0.2 (Hydrogen: 50 on v5.1 vs 54 on v5.0.2)."},
+   detail:"No published parameter count. Launched 18 Dec 2026 as the successor to Gemini 4 Hydrogen at the identical $1.50/$7.50 rate; Hydrogen stays on the API. Model ID gemini-helium; five thinking levels (minimal → xhigh), ~251 tok/s, 1,048,576-token context, implicit caching only at $0.075/1M. Cuts default output verbosity 40%+ vs Hydrogen. Now measured directly on v5.1.1 at 55 — no longer an est. mapping."},
 
-  {id:"sol62", name:"GPT-6.2 Sol", provider:"openai", score:57,
-   input:2, output:10, cache:0.10, ctx:1050000, tier:"mid", open:false,
-   sub:"1.05M ctx · 128K out",
+  {id:"opus55", name:"Claude Opus 5.5", provider:"anthropic", score:55,
+   input:4, output:20, cache:0.20, ctx:1000000, tier:"frontier", open:false,
+   sub:"Superseded by Opus 5.6 · same price",
+   use:"Agentic coding, computer use, knowledge work",
+   total:null, active:null, arch:"Undisclosed", confirmed:null,
+   detail:"No published parameter count. 1M context, 128K max output, fast mode available (up to 2.5x). Identical price to Opus 5.6 but 10 points lower on v5.1.1 — no reason to pick it now."},
+
+  {id:"sol62", name:"GPT-6.2 Sol", provider:"openai", score:54,
+   input:2, output:10, cache:0.10, ctx:1000000, tier:"mid", open:false,
+   sub:"1M ctx · 128K out · concise",
    use:"Everyday production coding + agent scaling",
    total:null, active:null, arch:"Undisclosed", confirmed:null,
-   detail:"No published parameter count. Same 1.05M context window as Astra at a quarter of the token price."},
+   detail:"No published parameter count. Same 1M context window as Astra at a quarter of the token price. Very concise (45.4k output tokens per task), so its $1.14 cost per task is the lowest of any model above 50 on the index."},
 
-  {id:"sonnet55", name:"Claude Sonnet 5.5", provider:"anthropic", score:56,
+  {id:"sonnet55", name:"Claude Sonnet 5.5", provider:"anthropic", score:52,
    input:2, output:10, cache:0.10, ctx:1000000, tier:"mid", open:false,
-   sub:"Same price as Sonnet 5, ~30% cheaper per task",
+   sub:"Superseded by Sonnet 5.6 · same price",
    use:"Well-scoped tasks, terminal agents, high-volume work",
    total:null, active:null, arch:"Undisclosed", confirmed:null,
-   detail:"No published parameter count. Runs 30%+ faster than Sonnet 5 with the same 1M context and 128K max output."},
+   detail:"No published parameter count. Runs 30%+ faster than Sonnet 5 with the same 1M context and 128K max output. Sonnet 5.6 now beats it by 7 points at the same price."},
 
-  {id:"hydrogen4", name:"Gemini 4 Hydrogen", provider:"google", score:54,
+  {id:"hydrogen4", name:"Gemini 4 Hydrogen", provider:"google", score:51,
    input:1.50, output:7.50, cache:0.075, ctx:1000000, tier:"mid", open:false,
    sub:"Succeeded by Helium · still on API · free tier",
    use:"Legacy fast tier — Helium is faster at the same price",
    total:null, active:null, arch:"Undisclosed", confirmed:null,
    detail:"No published parameter count. Officially 'adapted from Gemini 4 Carbon' for rapid execution; the only Gemini 4 model with a rate-limited free API tier. Replaced by Gemini Helium in the Gemini app on 18 Dec 2026; still served over the API."},
 
-  {id:"argon4", name:"Gemini 4 Argon", provider:"google", score:51,
-   input:4, output:20, cache:0.40, ctx:1000000, tier:"frontier", open:false, dep:true,
-   sub:"Deprecated — routes to Carbon",
-   use:"Legacy only; migrate to Carbon",
+  {id:"terra61", name:"GPT-6.1 Terra", provider:"openai", score:47,
+   input:1, output:5, cache:0.05, ctx:1000000, tier:"mid", open:false,
+   sub:"1M ctx · 128K out · best OpenAI value",
+   use:"High-volume coding, extraction, tool loops",
    total:null, active:null, arch:"Undisclosed", confirmed:null,
-   detail:"No published parameter count. Deprecated; API requests automatically route to Gemini 4 Carbon."},
+   detail:"No published parameter count. 1M context. A mid-tier OpenAI model that lands within 2 points of the much pricier frontier tier on Score / $ — 23.5 points per dollar of blended cost, the best of any closed model here."},
 
-  {id:"kimi31", name:"Kimi K3.1 Pro", provider:"moonshot", score:47,
+  {id:"kimi31", name:"Kimi K3.1 Pro", provider:"moonshot", score:43,
    input:2, output:10, cache:0.20, ctx:1000000, tier:"mid", open:true,
-   sub:"Top open-weight model · 1M ctx",
+   sub:"Top open-weight model · 1M ctx · concise",
    use:"Self-hostable frontier-class coding and agents",
    total:2800, active:104, arch:"MoE", confirmed:true,
-   detail:"2.8T total / 104B active per token. 896 routed experts with 16 selected per token plus 2 shared experts. Kimi Delta Attention (KDA) hybrid with gated DeepSeek Sparse Attention; MoonViT-V2 vision encoder. Weights ~1.56 TB in MXFP4."},
+   detail:"2.8T total / 104B active per token. 896 routed experts with 16 selected per token plus 2 shared experts. Kimi Delta Attention (KDA) hybrid with gated DeepSeek Sparse Attention; MoonViT-V2 vision encoder. Weights ~1.56 TB in MXFP4. The most concise model in the table (79.8k output tokens per task)."},
 
-  {id:"m4", name:"MiniMax M4", provider:"minimax", score:47,
+  {id:"m4", name:"MiniMax M4", provider:"minimax", score:43,
    input:0.80, output:3.10, cache:0.05, ctx:1000000, tier:"mid", open:true,
    sub:"66B active / 2.74T total · ties Kimi at ½ cost",
    use:"Cheapest credible open-weight agent model",
    total:2740, active:66, arch:"MoE", confirmed:true,
    detail:"2.74T total / 66B active per token — ~2.4% sparsity, the sparsest model here. 68 layers, 384 routed experts (top-4) + 1 shared, all layers using MiniMax Sparse Attention 2 (MSA2). MFlashKV offloads KV cache to NVMe SSD; co-designed for Huawei Ascend silicon."},
 
-  {id:"glm54", name:"GLM-5.4", provider:"zai", score:42,
+  {id:"dsflash41", name:"DeepSeek V4.1 Flash 1214", provider:"deepseek", score:40,
+   input:0.30, output:1.20, cache:0.006, ctx:1000000, tier:"mid", open:true,
+   sub:"Peak rate — off-peak half · very verbose (292k tok/task)",
+   use:"Cheapest per-token agent model — watch verbosity",
+   total:552, active:16, arch:"MoE", confirmed:true,
+   detail:"552B total / 16B active per decoded token (8B during prefill) — ≈2.9% active — plus a 196B Engram lookup-table memory (~763B on disk). Causal Encoder–Decoder: 20 encoder layers feed 20 decoder layers whose global KV cache is projected from the final encoder states; CSA2 compressed sparse attention, SWA bounded replay and FP4 KV caching keep the KV cache at ~890 bytes per token. 384 routed experts, native vision, MIT-licensed open weights. The 1214 checkpoint adds parallel tool calling and long-horizon computer use. Scores 40 on Index v5.1.1 at max effort — up from 38 on v5.0.2 and from 31 for the October 1017 build. The 2-point jump came mostly from v5.1.1's context auto-compaction, which stops long agentic tasks from falling off a cliff. Caveat: Artificial Analysis measured 292k output tokens per index task against a 133k median — 'very verbose' — at $1.17 per task. A cheap token is not a cheap task: the gains lean partly on spending more tokens per turn."},
+
+  {id:"qwen4max", name:"Qwen4 Max", provider:"alibaba", score:39,
+   input:1.50, output:4.50, cache:0.075, ctx:1000000, tier:"mid", open:false,
+   sub:"New · 16 Nov 2026 · 1M ctx",
+   use:"Cost-sensitive multilingual and agentic work",
+   total:null, active:null, arch:"Undisclosed", confirmed:null,
+   detail:"Alibaba publishes no parameter count for Qwen4 Max. 1M context at $1.50/$4.50 — a mid-tier price with an open-weight-class score. The first Alibaba model in this table."},
+
+  {id:"glm54", name:"GLM-5.4", provider:"zai", score:37,
    input:1.40, output:4.40, cache:0.26, ctx:1000000, tier:"mid", open:true,
    sub:"Loop-transformer · 1M ctx",
    use:"Cost-sensitive coding and web dev",
    total:750, active:null, arch:"Loop MoE", confirmed:false,
    detail:"~750B total parameters (reported), active count undisclosed. Loop Transformer: layers 27–54 run twice with shared weights (26 + 28×2 + 24 effective depth) instead of stacking more layers. Built on the GLM-5 MoE base with DeepSeek Sparse Attention."},
 
-  {id:"dsflash41", name:"DeepSeek V4.1 Flash 1214", provider:"deepseek", score:38,
-   input:0.30, output:1.20, cache:0.006, ctx:1000000, tier:"mid", open:true,
-   sub:"Peak rate — off-peak half · very verbose (235k tok/task)",
-   use:"Cheapest per-token agent model — watch verbosity",
-   total:552, active:16, arch:"MoE", confirmed:true,
-   detail:"552B total / 16B active per decoded token (8B during prefill) — ≈2.9% active — plus a 196B Engram lookup-table memory (~763B on disk). Causal Encoder–Decoder: 20 encoder layers feed 20 decoder layers whose global KV cache is projected from the final encoder states; CSA2 compressed sparse attention, SWA bounded replay and FP4 KV caching keep the KV cache at ~890 bytes per token. 384 routed experts, native vision, MIT-licensed open weights. The 1214 checkpoint adds parallel tool calling and long-horizon computer use. Scores 38 on v5.0.2 at max effort (up from 31 for the October 1017 build). Caveat: Artificial Analysis measured 235k output tokens per index task against a 141k median — 'very verbose' — at $0.97 per task, up ~43% on the previous checkpoint despite an unchanged per-token price. A cheap token is not a cheap task: the 1214 gains lean partly on spending more tokens per turn."},
+  {id:"mistral5", name:"Mistral 5 Flash", provider:"mistral", score:37,
+   input:0.21, output:0.60, cache:0.025, ctx:1000000, tier:"budget", open:true,
+   sub:"New · 17 Dec 2026 · 1M ctx",
+   use:"EU-hosted compliance workloads, high-volume drafting",
+   total:null, active:null, arch:"Undisclosed", confirmed:null,
+   detail:"Mistral publishes no parameter count for Mistral 5 Flash. Replaces Mistral Large in this table: 12 points higher on v5.1.1 at roughly half the token price, with 1M context. Open weights. Best Score / $ of any model here after Haiku 5.5, and unlike Haiku it stays competitive on absolute score."},
 
-  {id:"grok47", name:"Grok 4.7", provider:"xai", score:35,
+  {id:"grok47", name:"Grok 4.7", provider:"xai", score:34,
    input:2, output:6, cache:0.50, ctx:500000, tier:"mid", open:false,
    sub:"500K ctx · doubles above 200K prompt",
    use:"Real-time X data, agentic tool use",
    total:null, active:null, arch:"Undisclosed", confirmed:null,
-   detail:"xAI publishes no parameter count; 'trillion-parameter' figures circulating are estimates, not confirmed. 500K context, with input and output rates doubling above a 200K-token prompt."},
+   detail:"xAI publishes no parameter count; 'trillion-parameter' figures circulating are estimates, not confirmed. 500K context, with input and output rates doubling above a 200K-token prompt. The most expensive model here per completed task ($16.07) — verbosity plus a wide price step."},
 
-  {id:"mistral", name:"Mistral Large", provider:"mistral", score:25,
-   input:0.50, output:1.50, cache:null, ctx:128000, tier:"budget", open:true,
-   sub:"Dropped 38 → 25 on v5 re-index",
-   use:"EU-hosted compliance workloads, fast drafting",
-   total:1000, active:52, arch:"MoE", confirmed:true,
-   detail:"1T total / 52B active per token (Mistral Large 4, 'Le Chonk'). 128 routed experts + 1 shared, Pixtral-style 1.6B vision encoder, speculative-decoding draft heads. Open weights under the Mistral Ecosystem Open-Weight License."},
-
-  {id:"dsv4pro", name:"DeepSeek V4 Pro", provider:"deepseek", score:23,
-   input:1.32, output:3.96, cache:0.0036, ctx:128000, tier:"budget", open:true,
-   sub:"Peak rate — off-peak is half price",
-   use:"Cheapest deep reasoning; hours matter",
-   total:1600, active:49, arch:"MoE", confirmed:true,
-   detail:"1.6T total / 49B active per token (~3% sparsity). 61 layers of hybrid Compressed Sparse Attention + Heavily Compressed Attention, Manifold-Constrained Hyper-Connections, Muon optimiser; pre-trained on 32T+ tokens."}
+  {id:"haiku55", name:"Claude Haiku 5.5", provider:"anthropic", score:34,
+   input:0.10, output:0.50, cache:0.01, ctx:1000000, tier:"budget", open:false,
+   sub:"1M ctx · best raw Score-per-dollar",
+   use:"Classification, summarisation, high-volume chat",
+   total:null, active:null, arch:"Undisclosed", confirmed:null,
+   detail:"No published parameter count. 1M context at $0.10/$0.50 — the cheapest closed model in the table and the highest Score-per-dollar by a wide margin (170 pts per blended dollar). The catch is verbosity: 281k output tokens per task against a 134k median, so its cost per completed task ($2.28) is close to models that score 20 points higher. Best for tasks where volume, not depth, is the constraint."}
 ];
-
 /* derived values */
 MODELS.forEach(m=>{
   m.blend = (3*m.input + m.output)/4;
@@ -893,8 +913,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&
    ============================================================ */
 function renderKpis(){
   const top = [...MODELS].sort((a,b)=>b.score-a.score)[0];
-  // "frontier-tier" here means the top three closed labs plus Moonshot — the cheapest
-  // genuinely frontier-priced model, not a budget-class open-weight steal.
+  // "frontier-tier" here means closed models only — the cheapest genuinely frontier-class
+  // option from a major lab, not a budget-class open-weight steal.
   const cheap = [...MODELS].filter(m=>m.tier==="frontier" || (m.tier==="mid" && !m.open)).sort((a,b)=>a.blend-b.blend)[0];
   const value = [...MODELS].sort((a,b)=>b.value-a.value)[0];
   const ow = MODELS.filter(m=>m.open).sort((a,b)=>b.score-a.score)[0];
@@ -1133,7 +1153,7 @@ function renderChart(){
 }
 
 function shortName(n){
-  return n.replace("Claude ","").replace("Gemini ","").replace("GPT-","GPT ").replace("Mistral Large","Mistral").replace("DeepSeek V4.1 Flash 1214","DeepSeek Flash");
+  return n.replace("Claude ","").replace("Gemini ","").replace("GPT-","GPT ").replace("Mistral 5 Flash","Mistral 5 Flash").replace("DeepSeek V4.1 Flash 1214","DeepSeek Flash");
 }
 
 /* ============================================================
@@ -1310,7 +1330,7 @@ const SNIPPETS = [
 client = OpenAI(api_key=<span class="s">"YOUR_KEY"</span>)
 
 r = client.responses.create(
-    model=<span class="s">"gpt-6.2-astra"</span>,
+    model=<span class="s">"gpt-6.3-astra"</span>,
     input=<span class="s">"Summarise this contract."</span>,
     reasoning={<span class="s">"effort"</span>: <span class="s">"high"</span>},
 )
@@ -1321,7 +1341,7 @@ r = client.responses.create(
 client = anthropic.Anthropic(api_key=<span class="s">"YOUR_KEY"</span>)
 
 msg = client.messages.create(
-    model=<span class="s">"claude-fable-5-2"</span>,
+    model=<span class="s">"claude-opus-5-6"</span>,
     max_tokens=<span class="m">4096</span>,
     messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Refactor this module."</span>}],
 )
@@ -1355,7 +1375,7 @@ client = OpenAI(
     base_url=<span class="s">"https://api.deepseek.com"</span>,
 )
 r = client.chat.completions.create(
-    model=<span class="s">"deepseek-v4-pro"</span>,
+    model=<span class="s">"deepseek-v4.1-flash"</span>,
     messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Write a SQL query."</span>}],
 )
 <span class="k">print</span>(r.choices[<span class="m">0</span>].message.content)`},

@@ -8,14 +8,14 @@ Use it to decide what to route to which model — not just which model is smarte
 
 Or open `index.html` directly in any browser. No build step, no server, no dependencies, no network calls — it works offline.
 
-> **Snapshot: 2026-12-19 · 17 models · Index v5.0.2**
+> **Snapshot: 2026-12-24 · 20 models · Index v5.1.1**
 > Scores and prices move weekly. Verify against the provider's pricing page before budgeting.
 
 ## What's in it
 
 | Section | What it does |
 |---|---|
-| **Model comparison** | Sortable table of 17 models with intelligence, parameters, input / output / cached prices, blended cost, score-per-dollar and context window. Filter by tier (frontier / mid / budget / open weights) or provider. |
+| **Model comparison** | Sortable table of 20 models with intelligence, parameters, input / output / cached prices, blended cost, score-per-dollar and context window. Filter by tier (frontier / mid / budget / open weights) or provider. |
 | **Intelligence vs price** | Log-scale scatter plot — bubble size = context window. Colour-coded by tier, re-coloured for light/dark theme. |
 | **Architecture & parameters** | Total vs active parameters for every MoE model that discloses them, with a sparsity bar showing how much of the model is dormant per token. |
 | **Cost calculator** | Estimate a monthly bill from your token mix, including a cache-hit-rate assumption and an approximate cost-per-call figure. |
@@ -32,22 +32,22 @@ Or open `index.html` directly in any browser. No build step, no server, no depen
 
 ## Reading the numbers
 
-- **Score** — Artificial Analysis Intelligence Index **v5.0.2**: nine held-out evaluations averaged across knowledge work, coding, science and general reasoning.
+- **Score** — Artificial Analysis Intelligence Index **v5.1.1**: nine held-out evaluations averaged across knowledge work, coding, science and general reasoning.
 - **Blended\*** — `(3 × input + output) / 4`, i.e. a 3:1 input-to-output ratio.
 - **Score / $** — intelligence points per dollar of blended cost. Higher is better value.
 - **Parameters** — for mixture-of-experts models, *active per token* over *total*. `not published` means the lab discloses no figure.
 - **Tags** — `open` = weights are publicly downloadable; `dep.` = deprecated, requests auto-route elsewhere.
 - Prices are **standard-tier list rates in USD per 1M tokens**, before caching, batch discounts, long-context surcharges or priority multipliers.
 
-Scores marked **est.** are mapped onto v5.0.2 from an index-v5.1 result rather than measured directly on the same version as the rest of the table. Parameter figures marked **est.** are reported rather than lab-confirmed.
+Every score in this snapshot was measured directly on v5.1.1 — no **est.** mappings. Parameter figures marked **est.** are reported rather than lab-confirmed.
 
-## Models covered (17)
+## Models covered (20)
 
-Anthropic · OpenAI · Google · xAI · Moonshot AI · MiniMax · Z.ai · Mistral · DeepSeek
+Anthropic · OpenAI · Google · xAI · Moonshot AI · MiniMax · Z.ai · Mistral · DeepSeek · Alibaba
 
-(10 providers are defined, including Alibaba, which has no model in this snapshot.)
+New since the 19 Dec snapshot: **Claude Opus 5.6**, **Claude Sonnet 5.6**, **GPT-6.3 Astra**, **GPT-6.1 Terra**, **Qwen4 Max**, **Mistral 5 Flash** and **Claude Haiku 5.5**. Dropped: Gemini 4 Argon, GPT-6.2 Astra, Mistral Large and DeepSeek V4 Pro — all superseded or no longer scored on the current index.
 
-Including **Gemini Helium** and **DeepSeek V4.1 Flash 1214** (both released December 2026).
+Also including **Gemini Helium** and **DeepSeek V4.1 Flash 1214** (both released December 2026).
 
 ## Updating the data
 
@@ -77,7 +77,7 @@ Spotted a stale price, a wrong score, or a model that should be listed? Correcti
 
 ## Caveats
 
-This is a **static snapshot**, not a live feed. Scores are not comparable across index versions — v5 was a hard reset that pushed most open-weight models down, and the December 2026 v5.1 re-index reads roughly three points lower than v5.0.2. Model names are trademarks of their respective owners.
+This is a **static snapshot**, not a live feed. Scores are not comparable across index versions — v5 was a hard reset that pushed most open-weight models down, and the December 2026 v5.1 re-index reads roughly three points lower than v5.0.2 (v5.1.1 then added context auto-compaction, which recovered a couple of points for the most verbose models). Model names are trademarks of their respective owners.
 
 ## Sources
 
